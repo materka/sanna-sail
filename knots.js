@@ -31,13 +31,28 @@ function eight(n){
   return (n>=1?turn:'')+stem+loop+(n>=2?end:'')+
         (n>=2?'<clipPath id="upperLoop"><rect x="368" y="0" width="130" height="135"/></clipPath><g clip-path="url(#upperLoop)">'+loop+'</g>':'')
 }
+function bowline(n){
+  // The collar passes behind the standing part. Both legs pass below the lower edge of the small loop.
+  const loop='M236 14V138C236 208 397 208 397 137Q397 96 328 96H213'
+  const eye='C41 96 62 304 280 304C526 304 538 151 362 151'
+  const up='Q340 151 340 117V92'
+  const collar='C340 32 283 44 214 44Q158 44 174 70'
+  const tail='C184 86 290 49 290 119Q290 196 365 245'
+  const d=loop+eye+(n>=1?up:'')+(n>=2?collar:'')+(n===3?tail:'')
+  const over=(id,box,part)=>`<clipPath id="${id}"><rect ${box}/></clipPath><g clip-path="url(#${id})">${rope(part)}</g>`
+  return rope(d)+over('loopTop','x="200" y="75" width="70" height="43"','M328 96H183')+
+    over('loopBase','x="250" y="125" width="180" height="93"',loop)+
+    (n>=1?over('upTop','x="316" y="70" width="46" height="52"','M362 151'+up+(n>=2?collar:'')):'')+
+    (n>=2?over('standing','x="213" y="20" width="46" height="43"','M236 14V138'):'')+
+    (n===3?over('tailTop','x="192" y="59" width="115" height="65"','M174 70'+tail):'')
+}
 const knots=[
- ['Dubbelt halvslag','Fästa runt ett räcke','clove-hitch-knot-rope-end',hitch,[
+ ['Dubbelt halvslag','Hänga upp en fender','clove-hitch-knot-rope-end',hitch,[
  'För tampen åt höger framför skaftet. Ta den runt baksidan så att den kommer fram på vänster sida.',
  'Korsa den första parten på framsidan. För tampen snett nedåt åt höger.',
  'Fortsätt runt skaftet en andra gång i samma riktning. För tampen bakom skaftet mot vänster.',
  'Stick tampen under den sneda linan på framsidan. Dra i båda ändarna och ordna varven.'],
- 'Två varv går runt skaftet. Den sneda parten ligger över de båda utgående ändarna. Knopen kan glida eller lossna vid växlande belastning. Här övar du runt ett föremål. Vid dubbelt halvslag om egen part läggs slagen runt linans egen långa del.'],
+ 'Två varv går runt skaftet. Den sneda parten ligger över de båda utgående ändarna. Knopen kan glida eller lossna vid växlande belastning. Här övar du runt ett föremål. Undvik att lita på den ensam vid förtöjning. Vid dubbelt halvslag om egen part läggs slagen runt linans egen långa del.'],
  ['Råbandsknop','Binda om ett paket','square-knot',n=>bend(n,false),[
  'Öva först med två färger. Vik den blå linan till en öppen bukt med böjen åt höger.',
  'För orange tamp under den blå böjen och upp genom bukten. Lägg den över den övre blå parten.',
@@ -54,7 +69,13 @@ const knots=[
  'För den orange tampen upp genom bukten underifrån. Lägg den över den övre blå parten.',
  'Gå runt bakom båda blå parterna. För tampen fram nedanför bukten.',
  'För tampen upp över den nedre blå parten och under sin egen orange part. Fortsätt ovanpå den övre blå parten och dra åt.'],
- 'Båda kortändarna ska ligga på samma sida, här uppåt. Den orange tampen är instucken under sin egen part. Jämför med råbandsknopen där den går tillbaka genom den blå bukten.']
+ 'Båda kortändarna ska ligga på samma sida, här uppåt. Den orange tampen är instucken under sin egen part. Jämför med råbandsknopen där den går tillbaka genom den blå bukten.'],
+ ['Pålstek','Göra en fast ögla','bowline-knot',bowline,[
+ 'Den långa parten går uppåt i bilden. Gör en liten ögla så att den del som fortsätter till den stora öglan ligger över den långa parten. Lämna gott om lina.',
+ 'Bestäm hur stor den fasta öglan ska bli. För tampen underifrån upp genom den lilla öglan.',
+ 'För tampen bakom den långa parten och runt den.',
+ 'Stick ner tampen genom den lilla öglan igen, bredvid den uppgående delen. Håll tampen ihop med öglans sida och dra åt med den långa parten.'],
+ 'Tampen ska ligga inne i den stora öglan med god marginal. Den lilla öglan griper om två parter. Kontrollera knopen före belastning. Den kan lossna vid växlande belastning. Använd inte övningsknopen för personsäkring.']
 ]
 let selected=0,step=0
 function show(k,s){
@@ -79,6 +100,11 @@ knots.forEach(([name,purpose],i)=>{
 $('kBack').onclick=()=>show(selected,Math.max(0,step-1))
 $('kReset').onclick=()=>show(selected,0)
 $('kNext').onclick=()=>step===knots[selected][4].length-1?show((selected+1)%knots.length,0):show(selected,step+1)
+function followKnotLink(){
+  if(location.hash==='#knopar/palstek')show(knots.findIndex(k=>k[2]==='bowline-knot'),0)
+}
 show(0,0)
+followKnotLink()
+window.addEventListener('hashchange',followKnotLink)
 })()
 

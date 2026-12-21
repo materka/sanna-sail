@@ -2,7 +2,7 @@
 <html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sannas Seglarskola</title><link rel="icon" href="sanna.png">
 <!-- Byt versionsnumret i filens URL när du uppdaterar CSS, JavaScript eller SVG. -->
-<link rel="stylesheet" href="style.css?v=fb6e3ed">
+<link rel="stylesheet" href="style.css?v=2">
 <body>
 <header>
   <nav aria-label="Huvudmeny">
@@ -19,6 +19,7 @@
       <h1>Lär dig segla</h1>
       <p>Upptäck hur vinden driver båten framåt och öva på att segla en långkölad ketch.</p>
       <a id="resume" class="primary" href="#lektion-1">Börja kursen →</a>
+      <a class="jump" href="#fordjupning">Fördjupning ↓</a>
     </div>
     <img src="skargard.svg?v=fb6e3ed" alt="">
   </div>
@@ -40,7 +41,7 @@
         </a>
         <a href="#knopar">
           <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C13 5 9 27 20 27C32 27 30 12 21 12C13 12 13 27 3 27M29 5C20 5 21 17 12 17C3 17 3 5 12 5Q17 5 18 10"/></svg>
-          <span>Knopskola<span>Knyt fyra knopar steg för steg.</span></span>
+          <span>Knopskola<span>Knyt fem knopar steg för steg.</span></span>
         </a>
         <button id="review">
           <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="m10 16 4 4 8-9"/></svg>
@@ -49,6 +50,8 @@
       </div>
     </div>
   </div>
+  <div class="groupTitle"><h2 id="fordjupning">Fördjupning</h2><span id="practiceCount"></span></div>
+  <div id="modules"></div>
 </div>
 <section id="lesson" hidden><article><small id="number"></small><h1 id="title"></h1><p id="intro"></p><div id="options"></div><a id="related"></a></article>
 <div class="panel"><div class="sea">
@@ -78,7 +81,7 @@
 <g id="mainSail" transform="translate(0 -15)"><path d="M0 0Q-34 40 0 89Z" fill="url(#cloth)" stroke="#94afbb"/><path d="M-14 25H0M-17 43H0M-14 64H0" stroke="#cad8da"/><path d="M0 0V90" stroke="#294559" stroke-width="3"/><circle r="5" fill="#18374a"/></g><g id="aftSail"><path d="M0 0Q-16 21 0 42Z" fill="url(#cloth)" stroke="#94afbb"/><path d="M0 0V43" stroke="#294559" stroke-width="2"/><circle r="4" fill="#18374a"/></g></g>
 </g></svg>
 <div class="wind">↓ &nbsp; Vind</div><button id="reset" aria-label="Återställ" title="Återställ">↺</button>
-</div><div class="controls"><div><label for="slider" id="label"></label><strong id="value"></strong></div><input id="slider" type="range"><div id="scale"></div><aside id="feedback" aria-live="polite"></aside></div></div></section>
+</div><div class="controls"><div><label for="slider" id="label"></label><strong id="value"></strong></div><input id="slider" type="range"><div id="scale"></div><p id="angleNote" hidden>Vinklarna är exempel. Hur nära vinden du kan segla beror på båt, trim och sjö.</p><aside id="feedback" aria-live="polite"></aside></div></div></section>
 <section id="delar" hidden>
 <div class="tourHead"><div><small>Övning 1 · Ombord på en ketch</small><h1>Ketchens delar</h1></div><button id="play">Hitta delen →</button><div id="views"></div></div><article><h2 id="viewTitle"></h2>
 <p id="viewText">Fören är åt höger. En <b>ketch</b> har en hög stormast och en lägre mesanmast akter om den. Mesanmasten står framför roderaxeln. Den här ketchen är <b>långkölad</b>. Följ skrovets rundning från fören ner till kölen. Längst akterut på kölen sitter rodret. Välj <b>Vant</b> för att se riggen framifrån.</p>
@@ -183,7 +186,7 @@
 <svg viewBox="0 0 540 410" id="route" role="img" aria-label="Kryssbana med vinden uppifrån">
 <path d="M270 353L345 278L195 128L270 53" fill="none" stroke="white" stroke-dasharray="6 6" stroke-width="3"/>
 <path id="trail" stroke="#18455a" stroke-width="4" fill="none"/>
-<g text-anchor="middle" fill="#12354a" font-size="18" font-weight="bold"><text x="270" y="27">Mål</text><text x="95" y="45">Vind ↓ ↓ ↓</text><text x="441" y="45">↓ ↓ ↓ Vind</text></g>
+<g text-anchor="middle" fill="#12354a" font-size="18" font-weight="bold"><text x="270" y="27">Mål</text><text x="95" y="45">Sann vind ↓</text><text x="441" y="45">↓ Sann vind</text></g>
 <circle cx="270" cy="53" r="9" fill="#f46239" stroke="white" stroke-width="3"/>
 <g id="crossBoat"><path d="M0 -43Q-23 -15 -10 32H10Q23 -15 0 -43" fill="white" stroke="#12354a" stroke-width="3"/>
 <path d="M-5 -23Q-17 0 -9 27" stroke="#bd3828" stroke-width="6" fill="none"/><path d="M5 -23Q17 0 9 27" stroke="#007752" stroke-width="6" fill="none"/>
@@ -201,11 +204,35 @@
 <div id="kText" aria-live="polite"></div>
 <details><summary>Kontrollera knopen</summary><p id="kCheck"></p><a id="kLink" target="_blank" rel="noopener">Se animerad knytning hos Animated Knots ↗</a></details></div>
 </section>
+<section id="practice" hidden>
+  <article>
+    <small id="moduleNumber"></small>
+    <h1 id="moduleName"></h1>
+    <p id="moduleIntro"></p>
+    <div id="situations" role="group" aria-label="Välj situation"></div>
+    <div id="references"></div>
+  </article>
+  <div class="panel" id="exercise">
+    <div id="illustration"></div>
+    <div id="exerciseBody">
+      <small id="stepCount"></small>
+      <h2 tabindex="-1" id="caseName"></h2>
+      <p id="brief"></p>
+      <div id="experiment" hidden></div>
+      <h3 id="promptText"></h3>
+      <div id="decisions" role="group" aria-labelledby="promptText"></div>
+      <div id="response" role="status"></div>
+      <button class="primary" id="advanceCase" hidden></button>
+    </div>
+  </div>
+</section>
 <div id="pager" hidden>
   <a id="prev"></a>
   <a id="next" class="primary"></a>
   <button id="finish" class="primary">Till kunskapstestet →</button>
 </div>
-<footer><details><summary>Om kursen och källor</summary><p>Förenklad modell för övning. Vindvinklarna är ungefärliga och varierar mellan båtar. Läs om ketchriggen i <a href="https://www.scoutinghawaii.org/wp-content/uploads/2025/01/sea-scout-manual.pdf#page=136">Sea Scout Manual</a>. Källor och fördjupning hos <a href="https://www.sjosportskolan.se/fritid/seglarordlista/">Sjösportskolan</a>, <a href="https://www.ussailing.org/news/jib-and-mainsail-trim-how-telltales-work/">US Sailing</a>, <a href="https://www.rya.org.uk/training/do-you-know-your-points-of-sail/">RYA</a> och <a href="https://physicstoday.aip.org/features/the-physics-of-sailing">Physics Today</a>. Knopskolan länkar till respektive knop hos <a href="https://www.animatedknots.com/">Animated Knots</a>.</p></details></footer></main>
+<footer><details><summary>Om kursen och källor</summary><p>Förenklad modell för övning. Öva manövrer och räddning ombord med en erfaren skeppare. Vindvinklarna är ungefärliga och varierar mellan båtar. Läs om ketchriggen i <a href="https://www.scoutinghawaii.org/wp-content/uploads/2025/01/sea-scout-manual.pdf#page=136">Sea Scout Manual</a>. Källor och fördjupning hos <a href="https://www.sjosportskolan.se/fritid/seglarordlista/">Sjösportskolan</a>, <a href="https://www.ussailing.org/news/jib-and-mainsail-trim-how-telltales-work/">US Sailing</a>, <a href="https://www.rya.org.uk/training/do-you-know-your-points-of-sail/">RYA</a> och <a href="https://physicstoday.aip.org/features/the-physics-of-sailing">Physics Today</a>. Knopskolan länkar till respektive knop hos <a href="https://www.animatedknots.com/">Animated Knots</a>.</p></details></footer></main>
 <dialog aria-label="Ordlista och kunskapstest"><button id="close" aria-label="Stäng">×</button><div id="content"></div></dialog>
-<script src="tour.js?v=fb6e3ed"></script><script src="app.js?v=fb6e3ed"></script><script src="knots.js?v=fb6e3ed"></script></body></html>
+<script src="bilder.js?v=2"></script>
+<script src="fordjupning.js?v=2"></script>
+<script src="tour.js?v=2"></script><script src="app.js?v=2"></script><script src="knots.js?v=2"></script></body></html>

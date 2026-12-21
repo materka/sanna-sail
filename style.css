@@ -125,6 +125,8 @@ footer p{font-size:14px;margin-top:12px}
   background:linear-gradient(#c6e7ed,#ecf4e9 74%,#cde9e4);
 }
 .welcome div{padding:36px 4%;width:48%}
+.welcome .jump{display:inline-block;font-size:15px;font-weight:bold;padding:12px}
+.welcome .jump:hover{text-decoration:underline}
 .welcome h1{margin:0;font-size:clamp(44px,5vw,66px)}
 .welcome p{margin:13px 0 21px;color:#23495b;max-width:400px}
 .welcome img{
@@ -186,3 +188,69 @@ footer p{font-size:14px;margin-top:12px}
 .rigFront text.highlight{fill:#b23d17;font-weight:bold}
 #yacht .battens{stroke:#86522f;fill:none;stroke-linecap:round}
 #yacht .battens.chosen,#yacht .battens:hover{stroke:#c94416}
+
+/* Fördjupning */
+#angleNote{font-size:14px;margin:12px 0 0}
+#practiceCount{font-size:14px}
+.catalog + .groupTitle{margin-top:20px}
+#modules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+#modules a{display:flex;flex-direction:column;border:1px solid #d5e0df;background:white;border-radius:16px;overflow:hidden}
+#modules a:hover{border-color:coral}
+#modules svg,#illustration svg{width:100%;display:block}
+#modules b{padding:14px 14px 6px;font-size:17px}
+#modules span:last-child{padding:0 14px 15px;color:#466073;font-size:14px;margin-top:auto}
+#modules span:last-child:after{content:'→';float:right;color:#135069}
+#practice h1{font-size:clamp(38px,4.2vw,56px);letter-spacing:-1.6px}
+#practice article{display:block}
+#situations{display:grid;gap:8px}
+#situations button,#decisions button{
+  display:flex;align-items:center;text-align:left;gap:12px;border-radius:13px;
+  padding:12px 15px;background:white;border:1px solid #d5e0df;line-height:1.35;font-weight:bold;
+}
+#situations span{display:grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:#e2f1ef;color:#145664}
+#situations [aria-pressed=true]{border-color:#e06840;background:#fff2e9}
+#situations [aria-pressed=true] span{background:#b93d18;color:white}
+#references{margin-top:20px;display:grid;gap:10px;font-size:14px;line-height:1.4}
+#references a{text-decoration:underline;text-underline-offset:3px}
+#exercise{scroll-margin-top:12px}
+#exerciseBody{padding:22px 26px 26px}
+#caseName{font:30px/1.1 Georgia,serif;letter-spacing:-.7px;margin:8px 0 10px;outline:none}
+#brief,#balance,#response{font-size:16px;line-height:1.5;margin:0}
+#promptText{font-size:18px;line-height:1.35;margin:19px 0 12px}
+#decisions{display:grid;gap:8px}
+#decisions button:enabled:hover{border-color:coral}
+#decisions button:disabled{cursor:default;color:#536976}
+#decisions button.retry{background:#fff1e8;border-color:#da7c55;color:#923311}
+#decisions button.right{background:#e0f3ea;border-color:#488372;color:#12534a}
+#response:not(:empty),#advanceCase{margin-top:14px}
+#experiment{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+#experiment label{font-size:14px;min-width:0}
+#experiment select{width:100%;font:inherit;font-weight:400;padding:10px 4px;margin-top:6px;border:1px solid #91abae;border-radius:9px;color:#14394d;background:white}
+#balance{grid-column:1/-1;background:#eff8f8;padding:12px 15px;border-radius:12px;font-size:15px}
+@media(max-width:1050px){
+  #modules{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #exerciseBody{padding:16px}
+}
+@media(max-width:740px){
+  #modules{grid-template-columns:1fr 1fr;gap:10px}
+  #modules b{font-size:16px;padding:12px 10px 6px}
+  #modules span:last-child{padding:0 10px 12px;font-size:13px}
+  .catalog + .groupTitle{margin-top:8px}
+  #practice article{display:contents}
+  #practice h1{font-size:34px}
+  #situations{display:flex;gap:6px;flex-wrap:wrap}
+  #situations button{font-size:13px;padding:7px;gap:4px}
+  #situations span{min-width:19px;height:19px;font-size:12px}
+  #references{order:2;margin:0}
+  #caseName{font-size:26px}
+  #experiment{gap:5px}
+  #experiment label{font-size:13px}
+  #exerciseBody{padding:15px 13px 20px}
+  #pager a{overflow-wrap:anywhere}
+  #pager .primary{max-width:56%}
+}
+@media(max-width:360px){
+  #modules span:last-child:after{display:none}
+  #modules b{font-size:15px;overflow-wrap:anywhere}
+  #experiment select{padding-inline:0}
+}

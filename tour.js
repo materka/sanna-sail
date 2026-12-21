@@ -64,6 +64,17 @@ const helmItems=[
 ['Motorreglage',574,367,'Reglerar motorns varvtal och väljer fram, neutral eller back.',disk(575,428,27,navy)+line('M575 430V352',navy,11)+disk(575,351,19,orange)]
 ]
 const extraWords={
+Toppvant:'Vant som stöttar mastens övre del. Det går ofta över en eller flera spridare till ett fäste vid däcket.',
+Lovgirig:'Båten vill svänga upp mot vinden när du inte håller emot med rodret.',
+Fallgirig:'Båten vill svänga bort från vinden när du inte håller emot med rodret.',
+Reva:'Minska segelytan genom att ta in en del av seglet.',
+Halsar:'Med vinden in från styrbord seglar du för styrbords halsar. Från babord seglar du för babords halsar.',
+Bäring:'Riktningen till exempelvis en annan båt, angiven i grader från en referensriktning.',
+Krängning:'Båtens lutning åt sidan.',
+Djupgående:'Avståndet från vattenlinjen till båtens djupaste punkt.',
+Kardinalmärke:'Svartgult sjömärke som visar i vilket väderstreck det säkra vattnet ligger.',
+MAYDAY:'Nödanrop vid allvarlig och överhängande fara när omedelbar hjälp behövs.',
+
 Långköl:'En köl som löper längs en stor del av skrovet och gör det lättare att hålla kursen. En båt med långköl är långkölad.',
 Barlast:'Tyngd som ger båten stabilitet. På den här ketchen ligger barlasten långt ner i kölen.',
 'Stående rigg':'Stag och vant som håller masterna på plats. De är ofta av stålvajer. Fall och skot hör till den löpande riggen.',
@@ -74,10 +85,10 @@ Mesanbom:'Bommen längs mesanens nederkant.',Dirk:'Lina som bär upp bommen när
 const tours=[]
 let view=0, game=null
 function initTour(){
-  parts.push(['Windex',479,28,'Vindvisare i masttoppen. Pilen visar varifrån den skenbara vinden kommer.'])
+  parts.push(['Windex',479,28,'Visaren i masttoppen visar varifrån den skenbara vinden kommer. När båten ändrar fart kan visaren vrida sig även om den verkliga vinden är oförändrad.'])
   parts.push(
     ['Akterstag',335,125,'Akterstaget går från mastens övre del ner mot aktern och hindrar masten från att falla framåt. Tillsammans med förstaget stöttar det masten i båtens längdriktning. På en ketch kan akterstaget vara delat för att gå fritt från mesanmasten.'],
-    ['Vant',379,252,'Vanten är vajrar som stöttar masten i sidled. De sitter fast på båda sidor av båten. Följ ett vant från masttoppen, över spridaren och ner till fästet vid däcket. Vant och stag hör till den stående riggen.'],
+    ['Vant',379,252,'Vanten är vajrar som stöttar masten i sidled. De sitter fast på båda sidor av båten. Följ ett toppvant från masttoppen, över spridaren och ner till fästet vid däcket. Vant och stag hör till den stående riggen.'],
     ['Spridare',384,158,'Spridarna är armar som sticker ut från masten. De håller ut vanten från masten så att vanten får en bättre vinkel för att stötta den i sidled.'],
     ['Lattor',172,176,'Lattor, eller segellattor, är böjliga stavar som sitter i sydda fickor i seglet. Här ser du två i mesanen. De stöttar akterliket, seglets bakre kant, så att det håller formen och inte fladdrar lika lätt. Även storseglet kan ha lattor.']
   )
