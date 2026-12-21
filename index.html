@@ -2,9 +2,54 @@
 <html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sannas Seglarskola</title><link rel="icon" href="sanna.png">
 <link rel="stylesheet" href="style.css">
-<header><nav><a class="brand" href="index.html"><img src="sanna.png" alt=""><span>Sannas <br>Seglarskola</span></a>
-<a href="#lessons" class="selected">Lektioner</a><a href="#delar">Båtens delar</a><a href="#kryss">Kryssa</a><a href="#knopar">Knopskola</a><button id="words">Ordlista</button><button id="test">Kunskapstest</button><span id="progress"></span></nav></header>
-<main><section><article><small id="number"></small><h1 id="title"></h1><p id="intro"></p><div id="options"></div><a id="related"></a></article>
+<body>
+<header>
+  <nav aria-label="Huvudmeny">
+    <a class="brand" href="#lessons"><img src="sanna.png" alt=""><span>Sannas <br>Seglarskola</span></a>
+    <a id="home" href="#lessons">Kursöversikt</a>
+    <button id="words">Ordlista</button>
+    <button id="test">Kunskapstest</button>
+  </nav>
+</header>
+<main>
+<div id="overview">
+  <div class="welcome">
+    <div>
+      <h1>Lär dig segla</h1>
+      <p>Upptäck hur vinden driver båten framåt och öva på att segla en långkölad ketch.</p>
+      <a id="resume" class="primary" href="#lektion-1">Börja kursen →</a>
+    </div>
+    <img src="skargard.svg" alt="">
+  </div>
+  <div class="catalog">
+    <div>
+      <div class="groupTitle"><h2>Grundkurs</h2><span id="progress"></span></div>
+      <div id="cards" class="entries"></div>
+    </div>
+    <div>
+      <div class="groupTitle"><h2>Övningar</h2></div>
+      <div class="entries">
+        <a href="#delar">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 23h28l-5 5H7zM18 20V3L5 20zm3 0V8l7 12z"/></svg>
+          <span>Båtens delar<span>Utforska ketchen och hitta rätt del.</span></span>
+        </a>
+        <a href="#kryss">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 25 6 19l17-8-7-6m0 7V4l8 1"/><circle cx="16" cy="27" r="3"/></svg>
+          <span>Kryssegling<span>Segla mot vinden med två slag.</span></span>
+        </a>
+        <a href="#knopar">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C13 5 9 27 20 27C32 27 30 12 21 12C13 12 13 27 3 27M29 5C20 5 21 17 12 17C3 17 3 5 12 5Q17 5 18 10"/></svg>
+          <span>Knopskola<span>Knyt fyra knopar steg för steg.</span></span>
+        </a>
+        <button id="review">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="m10 16 4 4 8-9"/></svg>
+          <span>Kunskapstest<span>Testa vad du har lärt dig.</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<section id="lesson" hidden><article><small id="number"></small><h1 id="title"></h1><p id="intro"></p><div id="options"></div><a id="related"></a></article>
 <div class="panel"><div class="sea">
 <svg id="map" viewBox="-320 -210 640 420" aria-label="Ketch sedd uppifrån med vind från bildens överkant">
 <defs>
@@ -33,10 +78,9 @@
 </g></svg>
 <div class="wind">↓ &nbsp; Vind</div><button id="reset" aria-label="Återställ" title="Återställ">↺</button>
 </div><div class="controls"><div><label for="slider" id="label"></label><strong id="value"></strong></div><input id="slider" type="range"><div id="scale"></div><aside id="feedback" aria-live="polite"></aside></div></div></section>
-<div class="heading" id="lessons"><h2>Grundkurs</h2><button id="next"></button></div><div id="cards"></div>
-<section id="delar">
-<div class="tourHead"><div><small>Övning 1 · Ombord på en ketch</small><h2>Ketchens delar</h2></div><button id="play">Hitta delen →</button><div id="views"></div></div><article><h3 id="viewTitle"></h3>
-<p id="viewText">Fören är åt höger. En <b>ketch</b> har en hög stormast och en lägre mesanmast akter om den. Mesanmasten står framför roderaxeln. Tryck på delarna för att utforska riggen.</p>
+<section id="delar" hidden>
+<div class="tourHead"><div><small>Övning 1 · Ombord på en ketch</small><h1>Ketchens delar</h1></div><button id="play">Hitta delen →</button><div id="views"></div></div><article><h2 id="viewTitle"></h2>
+<p id="viewText">Fören är åt höger. En <b>ketch</b> har en hög stormast och en lägre mesanmast akter om den. Mesanmasten står framför roderaxeln. Den här ketchen är <b>långkölad</b>. Följ skrovets rundning från fören ner till kölen. Längst akterut på kölen sitter rodret. Välj <b>Vant</b> för att se riggen framifrån.</p>
 <div id="partNames"></div></article>
 <div class="panel">
 <div id="challenge" hidden></div><div class="switches" id="rigControls"><button id="genoa">Visa genua</button><button id="mizzen">Bärga mesanen</button></div><div id="yacht">
@@ -47,32 +91,89 @@
 <linearGradient id="canvas"><stop stop-color="#dde7ea"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff9ed"/></linearGradient>
 </defs>
 <path fill="url(#sky)" d="M0 0H640V386H0Z"/>
-<circle cx="502" cy="99" r="44" fill="#fff3cd"/>
+<circle cx="100" cy="86" r="44" fill="#fff3cd"/>
 <path fill="#85b9b8" d="M0 312Q80 326 130 368L450 380Q560 320 640 335V390H0Z"/>
 <path fill="url(#water)" d="M0 384H640V500H0Z"/>
 <g stroke="#fff" opacity=".55"><path d="M0 393h70m460 0h110M25 425h54m90 15h65m170 -11h93m40 35h66M45 475h125m252 8h56"/></g>
 <g stroke="#174257" stroke-width="2" stroke-linejoin="round">
-<g data-part="14"><path d="M146 346V117" stroke-width="7"/><path d="M146 117V342" stroke="transparent" stroke-width="21"/><path d="M24 305H146" stroke-width="5"/></g>
-<g data-part="12"><path d="M140 130Q89 191 29 300H140Z" fill="url(#canvas)"/><path d="M85 210H140M58 254H140" stroke="#bfd1d9"/><path fill="#f46a39" stroke="none" d="M43 276H139V285H38Z"/></g>
-<g data-part="15"><path d="M301 12H355L346 5M355 12L346 19M311 7V17" fill="none" stroke="#ca4317" stroke-width="4"/></g><g data-part="0"><path fill="#476979" d="M297 11H304L307 322H295Z"/><path fill="#fb6835" stroke="none" d="M297 13l-48 8 48 10Z"/><path d="M270 166h60" stroke-width="4"/></g>
-<g data-part="1" transform="translate(73 0) scale(.75 1)"><path fill="url(#canvas)" d="M292 32Q180 140 119 290L292 302Z"/><path d="M220 118L292 124M174 189L292 197M140 245L292 253" stroke="#bfd1d9" fill="none"/><path fill="#f46a39" stroke="none" d="M132 263L291 273V286L127 275Z"/></g>
-<g data-part="11"><path d="M292 32L301 19L313 317" fill="none" stroke="#bc512b" stroke-width="3"/><path d="M301 22L313 317" stroke="transparent" stroke-width="12"/></g>
-<g data-part="2"><path fill="url(#canvas)" d="M310 42L554 331Q412 334 321 299Z"/><path d="M315 162L418 173M318 225L480 246" stroke="#bfd1d9"/></g>
-<g data-part="13"><path d="M310 42L554 331Q365 327 216 280Z" fill="#fff5da" fill-opacity=".85"/><path d="M245 211L470 235M224 261L519 293" stroke="#c69764"/></g>
-<g data-part="3"><path d="M302 23L574 343" stroke="transparent" stroke-width="19"/><path d="M302 23L574 343"/></g>
-<g data-part="4"><path fill="#bd8352" d="M157 291L297 304V312L111 299Z"/></g>
-<g data-part="5" transform="translate(23 0)"><path d="M163 300L197 347" stroke="transparent" stroke-width="18"/><path d="M160 300L194 347L168 300" fill="none" stroke="#984428" stroke-width="3"/></g>
-<g data-part="6"><path fill="#faf6eb" d="M202 352L234 321H364L425 351Z"/><path fill="#24526b" d="M234 339L245 328H280V339ZM292 328H329V339H292ZM341 328H361L383 339H341Z"/></g>
-<g data-part="7"><path fill="#21455b" d="M68 342Q285 359 578 338L536 390Q353 418 116 393Z"/><path fill="none" stroke="#ffae72" stroke-width="5" d="M87 359Q305 375 564 355"/></g>
-<g data-part="8"><path fill="#c07846" d="M64 338Q285 355 582 334V342Q285 363 64 346Z"/></g>
-<g data-part="9"><path fill="#234f61" d="M271 401H368L324 469H265L286 458Z"/><path fill="#163849" d="M253 469Q285 455 343 468Q327 481 253 469Z"/></g>
-<g data-part="10"><path fill="#31556a" d="M69 385H99L89 456H62Z"/><path d="M86 396V326L133 322" fill="none" stroke-width="5"/></g>
+<g data-part="14">
+<path d="M232 348V111" stroke-width="7"/><path d="M232 111V344" stroke="transparent" stroke-width="21"/>
+<path d="M49 288H232" stroke-width="5"/>
+</g>
+<g data-part="12">
+<path d="M226 122Q137 177 54 283H226Z" fill="url(#canvas)"/>
+<path fill="#f46a39" stroke="none" d="M75 260H225V270H67Z"/>
+</g>
+<g data-part="19" class="battens">
+<path d="M156 175L207 177M104 228L179 231" stroke-width="20" stroke="transparent"/>
+<path d="M156 175L207 177M104 228L179 231" stroke-width="6" stroke="#dac49d"/>
+<path d="M156 175L207 177M104 228L179 231" stroke-width="2.5"/>
+</g>
+<g data-part="15"><path d="M421 12H475L466 5M475 12L466 19M431 7V17" fill="none" stroke="#ca4317" stroke-width="4"/></g>
+<g data-part="0"><path fill="#476979" d="M417 11H424L427 342H415Z"/><path fill="#fb6835" stroke="none" d="M417 13l-48 8 48 10Z"/></g>
+<g data-part="1">
+<path fill="url(#canvas)" d="M412 32Q307 136 244 278L412 282Z"/>
+<path d="M339 118L412 121M293 188L412 192M265 238L412 242" stroke="#bfd1d9" fill="none"/>
+<path fill="#f46a39" stroke="none" d="M258 253L411 257V268L253 264Z"/>
+</g>
+<g data-part="11"><path d="M412 32L421 19L433 336" fill="none" stroke="#bc512b" stroke-width="3"/><path d="M421 22L433 336" stroke="transparent" stroke-width="12"/></g>
+<g data-part="2"><path fill="url(#canvas)" d="M430 42L560 317Q491 321 440 277Z"/><path d="M435 159L487 164M438 225L519 231" stroke="#bfd1d9"/></g>
+<g data-part="13"><path d="M430 42L560 317Q431 314 319 266Z" fill="#fff5da" fill-opacity=".85"/><path d="M355 195L507 205M333 240L529 251" stroke="#c69764"/></g>
+<g data-part="16">
+<path d="M421 23L155 342" stroke="transparent" stroke-width="16"/>
+<path d="M421 23L155 342" stroke-width="2.5"/>
+</g>
+<g data-part="17" fill="none">
+<path d="M376 342L383 153L421 23L453 153L460 338" stroke="transparent" stroke-width="14"/>
+<path d="M376 342L383 153L421 23L453 153L460 338" stroke-width="2.5"/>
+</g>
+<g data-part="18">
+<path d="M383 153H453" stroke="transparent" stroke-width="18"/>
+<path d="M383 153H453" stroke-width="5"/>
+</g>
+<g data-part="3"><path d="M422 23L575 326" stroke="transparent" stroke-width="19"/><path d="M422 23L575 326"/></g>
+<g data-part="4"><path fill="#bd8352" d="M240 280L417 284V292L240 288Z"/></g>
+<g data-part="5"><path d="M249 288L265 345" stroke="transparent" stroke-width="18"/><path d="M246 288L265 345L255 288" fill="none" stroke="#984428" stroke-width="3"/></g>
+<g data-part="6">
+<path fill="#faf6eb" d="M274 349L283 322L371 320L378 329L407 331L414 343Z"/>
+<path fill="#24526b" d="M287 339L290 329H310V339ZM318 329H338V339H318ZM346 328H366L370 338H346Z"/>
+</g>
+<g data-part="9">
+<path fill="#36677b" d="M161 385L199 454Q204 469 232 466L361 452C399 448 478 413 522 385Z"/>
+<path fill="#234f61" stroke="none" d="M183 423L200 454Q205 468 232 465L361 451C390 448 441 427 485 405Q373 439 183 423Z"/>
+</g>
+<g data-part="7">
+<path fill="#21455b" d="M64 330Q257 358 580 321Q562 350 522 385Q345 413 161 385L84 347Z"/>
+<path fill="none" stroke="#ffae72" stroke-width="4" d="M96 346Q296 365 564 336"/>
+</g>
+<g data-part="8"><path fill="#c07846" d="M63 324Q260 352 581 315L580 322Q260 359 64 331Z"/></g>
+<g data-part="10">
+<path fill="#477f8d" d="M161 385C162 395 143 403 148 425C152 442 174 455 199 454Z"/>
+<path d="M198 453L133 335Q155 321 201 320" fill="none" stroke-width="4"/>
+</g>
 </g>
 <path d="M0 385Q40 381 80 385T160 385T240 385T320 385T400 385T480 385T560 385T640 385" stroke="white" fill="none" stroke-width="3" pointer-events="none"/>
 </svg></div>
-<div id="partInfo" aria-live="polite"></div></div></section>
-<div class="continue"><a href="#kryss">Nästa övning · Kryssegla →</a></div><section id="kryss">
-<article><small>Övning 2 · Manövrer</small><h2>Att kryssegla</h2>
+<div id="partInfo" aria-live="polite"></div>
+<template id="rigFront">
+  <svg class="rigFront" viewBox="0 0 360 205" role="img" aria-label="Riggen framifrån. Vanten går från masttoppen över spridarna till båtens båda sidor.">
+    <g fill="none" stroke="#173d51" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M180 12V161" stroke-width="6"/>
+      <path d="M108 155L130 82L180 15L230 82L252 155" class="shrouds" stroke-width="3"/>
+      <path d="M130 82H230" class="spreaders" stroke-width="5"/>
+      <path d="M94 154Q180 140 266 154Q248 196 180 198Q112 196 94 154Z" fill="#204a60"/>
+      <path d="M101 162Q180 150 259 162" stroke="#ffac74" stroke-width="3"/>
+      <path d="M71 113H115M236 82H254" stroke-dasharray="3 3"/>
+    </g>
+    <g font-family="Arial,sans-serif" font-size="16" fill="#12354a">
+      <text x="12" y="23" font-size="14">Framifrån</text>
+      <text class="shrouds" x="27" y="119">Vant</text>
+      <text class="spreaders" x="262" y="88">Spridare</text>
+    </g>
+  </svg>
+</template></div></section>
+<section id="kryss" hidden>
+<article><small>Övning 2 · Manövrer</small><h1>Att kryssegla</h1>
 <p>Målet ligger rakt i lovart. Här seglar du tre sträckor på bidevind med två slag. Antalet slag beror på hur du väljer din väg.</p>
 <p><b>Babord</b> är vänster och <b>styrbord</b> höger när du tittar mot fören. <b>Lovart</b> är sidan vinden kommer från. <b>Lä</b> är sidan bort från vinden.</p>
 <p>Ett <b>slag</b> är en vändning där fören passerar <b>vindögat</b>, riktningen rakt mot vinden. Se vad som händer med lä och lovart när du slår.</p>
@@ -90,8 +191,8 @@
 </svg>
 <div class="switches"><button id="prevLeg">← Tillbaka</button><button id="nextLeg"></button></div>
 <div id="legInfo" aria-live="polite"></div></div></section>
-<div class="continue"><a href="#knopar">Nästa övning · Knopskola →</a></div><section id="knopar">
-<article><small>Övning 3 · Linor</small><h2>Knopskola</h2>
+<section id="knopar" hidden>
+<article><small>Övning 3 · Linor</small><h1>Knopskola</h1>
 <p>Ta fram två linor och ett skaft. Följ den orange tampen, alltså linans fria ände. Där linorna korsas ligger den obrutna linjen överst.</p>
 <div id="knotList"></div></article>
 <div class="panel"><div id="knotArt"></div>
@@ -99,6 +200,11 @@
 <div id="kText" aria-live="polite"></div>
 <details><summary>Kontrollera knopen</summary><p id="kCheck"></p><a id="kLink" target="_blank" rel="noopener">Se animerad knytning hos Animated Knots ↗</a></details></div>
 </section>
-<div class="study"><a href="#lessons">↑ Till lektionerna</a><button onclick="quiz()">Testa dina kunskaper →</button></div><footer>Förenklad modell för övning. Vindvinklarna är ungefärliga och varierar mellan båtar. Läs om ketchriggen i <a href="https://www.scoutinghawaii.org/wp-content/uploads/2025/01/sea-scout-manual.pdf#page=136">Sea Scout Manual</a>. Källor och fördjupning hos <a href="https://www.sjosportskolan.se/fritid/seglarordlista/">Sjösportskolan</a>, <a href="https://www.ussailing.org/news/jib-and-mainsail-trim-how-telltales-work/">US Sailing</a>, <a href="https://www.rya.org.uk/training/do-you-know-your-points-of-sail/">RYA</a> och <a href="https://physicstoday.aip.org/features/the-physics-of-sailing">Physics Today</a>. Knopskolan länkar till respektive knop hos <a href="https://www.animatedknots.com/">Animated Knots</a>.</footer></main>
+<div id="pager" hidden>
+  <a id="prev"></a>
+  <a id="next" class="primary"></a>
+  <button id="finish" class="primary">Till kunskapstestet →</button>
+</div>
+<footer><details><summary>Om kursen och källor</summary><p>Förenklad modell för övning. Vindvinklarna är ungefärliga och varierar mellan båtar. Läs om ketchriggen i <a href="https://www.scoutinghawaii.org/wp-content/uploads/2025/01/sea-scout-manual.pdf#page=136">Sea Scout Manual</a>. Källor och fördjupning hos <a href="https://www.sjosportskolan.se/fritid/seglarordlista/">Sjösportskolan</a>, <a href="https://www.ussailing.org/news/jib-and-mainsail-trim-how-telltales-work/">US Sailing</a>, <a href="https://www.rya.org.uk/training/do-you-know-your-points-of-sail/">RYA</a> och <a href="https://physicstoday.aip.org/features/the-physics-of-sailing">Physics Today</a>. Knopskolan länkar till respektive knop hos <a href="https://www.animatedknots.com/">Animated Knots</a>.</p></details></footer></main>
 <dialog aria-label="Ordlista och kunskapstest"><button id="close" aria-label="Stäng">×</button><div id="content"></div></dialog>
-<script src="tour.js"></script><script src="app.js"></script><script src="knots.js"></script></html>
+<script src="tour.js"></script><script src="app.js"></script><script src="knots.js"></script></body></html>

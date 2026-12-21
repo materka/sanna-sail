@@ -24,22 +24,26 @@ const deckItems=[
 ['Spring',383,88,'En förtöjningslina som går längs båten och begränsar rörelse framåt eller bakåt. Här går den från fören snett akterut.',line('M490 193L328 26','#b04a27',5)+disk(328,26,9,navy)]
 ]
 const belowPlan=svgBox(-5,-5,650,510,'#d7eff0')+svgBox(-5,300,650,205,sea)+
-line('M29 178L598 178Q556 347 431 365H163Q74 356 29 178Z',navy,6,paper)+
+`<g data-part="9">
+<path fill="#36677b" d="M139 350L193 452Q202 470 233 466L362 452C425 445 470 353 517 300Z"/>
+<path fill="#234f61" stroke="none" d="M177 420L194 452Q203 469 233 465L362 451C390 448 412 429 434 405Q336 435 177 420Z"/>
+</g>`+
+line('M29 178H598Q565 253 517 300Q472 351 431 365H181Q150 364 129 344L54 257Z',navy,6,paper)+
 line('M179 178L212 109H417L498 178Z',navy,5,paper)+svgBox(241,125,78,27,navy)+svgBox(333,125,78,27,navy)+
-line('M257 366L275 454H361L390 366',navy,4,'#39647a')+line('M44 219H585','#e0c397',2)
+line('M44 219H578','#e0c397',2)
 const belowItems=[
-['Förpik',511,217,'Utrymmet längst fram under fördäcket. Här finns en V-formad sovplats.',line('M452 247H564L547 273H452Z',navy,2,'#90c8cd')+svgBox(459,227,35,20,paper)],
+['Förpik',511,217,'Utrymmet längst fram under fördäcket. Här finns en V-formad sovplats.',line('M452 247H550L534 273H452Z',navy,2,'#90c8cd')+svgBox(459,227,35,20,paper)],
 ['Koj',121,224,'En sovplats ombord. Här ligger den i akterkabinen.',svgBox(63,236,113,24,'#81b8c2')+svgBox(76,214,44,21,paper)],
 ['Skott',185,199,'En vägg som delar upp båtens inre. Vissa skott stärker också skrovet.',line('M185 176V294M450 174V306','#a37449',9)],
 ['Pentry',231,250,'Båtens kök med spis, diskho och förvaring.',svgBox(193,229,83,62,wood)+svgBox(199,216,44,12,navy)+line('M264 229v-28h-13',navy,4)],
 ['Salong',351,207,'Gemensamt utrymme med sittplatser och bord.',svgBox(314,252,117,43,'#5d97a6')+svgBox(303,231,84,12,wood)+line('M348 243v48',navy,6)],
 ['Durk',378,297,'Golvet du går på inne i båten. Under lösa durkskivor kan det finnas tankar och pumpar.',svgBox(176,291,288,14,wood)],
 ['Kölsvin',322,361,'Egentligen en förstärkning ovanför kölen. I vardagligt båtspråk kallas ofta hela utrymmet under durken för kölsvin.',svgBox(231,350,181,15,'#855a39')],
-['Länspump',262,330,'Pumpar ut vatten som har samlats längst ner i båten.',line('M262 333H202V273H74','#487399',5)+svgBox(242,313,39,34,orange)],
+['Länspump',262,330,'Pumpar ut vatten som har samlats längst ner i båten.',line('M262 333H202V273H71','#487399',5)+svgBox(242,313,39,34,orange)],
 ['Färskvattentank',413,334,'Lagrar färskvatten för bland annat pentryt.',svgBox(366,309,94,37,'#79bbda')],
-['Inombordsmotor',148,292,'Driver propellern via växel och axel på den här båten.',svgBox(116,268,68,51,'#437c72')+disk(136,291,13,navy)],
-['Propelleraxel',95,348,'Överför motorns vridmoment till propellern.',line('M151 296L55 385',navy,8)],
-['Propeller',51,392,'Bladen sätter vatten i rörelse och skapar dragkraft.',line('M55 386q-55 -17 -28 -34Q48 355 55 386Q109 410 80 423Q60 424 55 386Z',navy,2,'#dfad56')],
+['Inombordsmotor',157,292,'Driver propellern via växel och axel på den här båten.',svgBox(124,268,68,51,'#437c72')+disk(146,291,13,navy)],
+['Propelleraxel',109,348,'Överför motorns vridmoment till propellern.',line('M157 296L76 386',navy,8)],
+['Propeller',73,392,'Bladen sätter vatten i rörelse och skapar dragkraft.',line('M76 386q-55 -17 -28 -34Q69 355 76 386Q130 410 101 423Q81 424 76 386Z',navy,2,'#dfad56')],
 ['Brandsläckare',286,185,'Här sitter en släckare vid nedgången. Placeringen varierar mellan båtar.',svgBox(275,165,22,47,'#d54e33')+line('M286 165v-7h14')]
 ]
 const helmPlan=svgBox(-5,-5,650,510,'#c7e9ef')+svgBox(-5,70,650,130,sea)+disk(509,37,23,'#fff6c4')+
@@ -60,31 +64,53 @@ const helmItems=[
 ['Motorreglage',574,367,'Reglerar motorns varvtal och väljer fram, neutral eller back.',disk(575,428,27,navy)+line('M575 430V352',navy,11)+disk(575,351,19,orange)]
 ]
 const extraWords={
-'Vant':'Delar av den stående riggen som stöttar masten i sidled.',Spridare:'Armar som håller ut vanten från masten.',Akterstag:'Stag som stöttar masten akterifrån.',Mesanbom:'Bommen längs mesanens nederkant.',Dirk:'Lina som bär upp bommen när seglet är nere.',Kick:'Håller ner bommen och påverkar hur mycket seglets överdel vrider sig.',Rev:'En del av ett segel som kan tas in för att minska segelytan.',Revlina:'Lina som används när man minskar segelytan.',Genuarulle:'Anordning för att rulla in genuan runt förstaget.',Lattor:'Ribbor i seglet som hjälper det att hålla formen.',Telltales:'Små trådar som visar hur luften strömmar vid seglet.',Reling:'Skrovets övre kant längs båtsidan.',Akterpulpit:'Fast räcke vid aktern.',Fördäck:'Däcket framför den främre masten.',Akterdäck:'Däcket längst akterut.',Rufftak:'Taket över ruffen.',Ankarkätting:'Kedja som förbinder ankaret med båten eller ankarlinan.',Rorkult:'Stång som används för att vrida rodret.',Skotråtta:'Beslag med fjädrande käftar som håller en lina.',Avlastare:'Låser en lina så att vinschen kan användas till annat.',Akterkabin:'Hytt i båtens bakre del.',Navigationsbord:'Arbetsplats för sjökort och färdplanering.',Stuvfack:'Förvaringsutrymme ombord.',Stickkoj:'Koj som delvis skjuter in under exempelvis sittbrunnen.',Toalett:'Båtens toalett är ofta ansluten till en septiktank.',Nedgångslucka:'Lucka över nedgången till ruffen.',Roderaxel:'Axeln som roderbladet vrids kring.',Bottenventil:'Ventil som öppnar eller stänger en genomföring under vattenlinjen.',Bordgenomföring:'Beslag för en ledning genom skrovet.',Batteribank:'Flera sammankopplade batterier som lagrar elenergi.',Landström:'El från en anslutning i land.',Septiktank:'Tank för toalettavfall.',Bränsletank:'Här lagras motorns bränsle.',Flytväst:'Ger extra flytkraft åt den som bär den.',Livflotte:'Uppblåsbar räddningsfarkost.',Säkerhetssele:'Sele med fästpunkt för säkerhetslina.',Livlina:'Förbinder en säkerhetssele med en fästpunkt ombord.',Nödraket:'Pyroteknisk nödsignal.',Lanternor:'Ljus som bland annat hjälper andra att se båtens riktning.',Radarreflektor:'Gör båten lättare att upptäcka med radar.','Första hjälpen':'Omedelbar hjälp vid skada eller akut sjukdom innan mer kvalificerad vård finns tillgänglig.',Förtöjningslina:'Lina som håller fast båten vid exempelvis en brygga.',Pålstek:'Knop som bildar en fast ögla.','Dubbelt halvslag':'Fästknop med två varv och en korsande part. Kan glida vid växlande belastning.',Åtta:'Stoppknop i änden av en lina.',Skotstek:'Knop för att skarva två linor.',Råbandsknop:'Bindknop för exempelvis ett paket. Ska inte användas för att skarva belastade linor.','Belägga på knap':'Lägga fast en lina runt en knap.'
+Långköl:'En köl som löper längs en stor del av skrovet och gör det lättare att hålla kursen. En båt med långköl är långkölad.',
+Barlast:'Tyngd som ger båten stabilitet. På den här ketchen ligger barlasten långt ner i kölen.',
+'Stående rigg':'Stag och vant som håller masterna på plats. De är ofta av stålvajer. Fall och skot hör till den löpande riggen.',
+Akterlik:'Seglets bakre kant. Lattor hjälper akterliket att hålla formen.',
+Lattficka:'En smal ficka som är fastsydd i seglet och håller en segellatta på plats.',
+Mesanbom:'Bommen längs mesanens nederkant.',Dirk:'Lina som bär upp bommen när seglet är nere.',Kick:'Håller ner bommen och påverkar hur mycket seglets överdel vrider sig.',Rev:'En del av ett segel som kan tas in för att minska segelytan.',Revlina:'Lina som används när man minskar segelytan.',Genuarulle:'Anordning för att rulla in genuan runt förstaget.',Telltales:'Små trådar som visar hur luften strömmar vid seglet.',Reling:'Skrovets övre kant längs båtsidan.',Akterpulpit:'Fast räcke vid aktern.',Fördäck:'Däcket framför den främre masten.',Akterdäck:'Däcket längst akterut.',Rufftak:'Taket över ruffen.',Ankarkätting:'Kedja som förbinder ankaret med båten eller ankarlinan.',Rorkult:'Stång som används för att vrida rodret.',Skotråtta:'Beslag med fjädrande käftar som håller en lina.',Avlastare:'Låser en lina så att vinschen kan användas till annat.',Akterkabin:'Hytt i båtens bakre del.',Navigationsbord:'Arbetsplats för sjökort och färdplanering.',Stuvfack:'Förvaringsutrymme ombord.',Stickkoj:'Koj som delvis skjuter in under exempelvis sittbrunnen.',Toalett:'Båtens toalett är ofta ansluten till en septiktank.',Nedgångslucka:'Lucka över nedgången till ruffen.',Roderaxel:'Axeln som roderbladet vrids kring.',Bottenventil:'Ventil som öppnar eller stänger en genomföring under vattenlinjen.',Bordgenomföring:'Beslag för en ledning genom skrovet.',Batteribank:'Flera sammankopplade batterier som lagrar elenergi.',Landström:'El från en anslutning i land.',Septiktank:'Tank för toalettavfall.',Bränsletank:'Här lagras motorns bränsle.',Flytväst:'Ger extra flytkraft åt den som bär den.',Livflotte:'Uppblåsbar räddningsfarkost.',Säkerhetssele:'Sele med fästpunkt för säkerhetslina.',Livlina:'Förbinder en säkerhetssele med en fästpunkt ombord.',Nödraket:'Pyroteknisk nödsignal.',Lanternor:'Ljus som bland annat hjälper andra att se båtens riktning.',Radarreflektor:'Gör båten lättare att upptäcka med radar.','Första hjälpen':'Omedelbar hjälp vid skada eller akut sjukdom innan mer kvalificerad vård finns tillgänglig.',Förtöjningslina:'Lina som håller fast båten vid exempelvis en brygga.',Pålstek:'Knop som bildar en fast ögla.','Dubbelt halvslag':'Fästknop med två varv och en korsande part. Kan glida vid växlande belastning.',Åtta:'Stoppknop i änden av en lina.',Skotstek:'Knop för att skarva två linor.',Råbandsknop:'Bindknop för exempelvis ett paket. Ska inte användas för att skarva belastade linor.','Belägga på knap':'Lägga fast en lina runt en knap.'
 }
 const tours=[]
 let view=0, game=null
 function initTour(){
-  parts.push(['Windex',363,27,'Vindvisare i masttoppen. Pilen visar varifrån den skenbara vinden kommer.'])
+  parts.push(['Windex',479,28,'Vindvisare i masttoppen. Pilen visar varifrån den skenbara vinden kommer.'])
+  parts.push(
+    ['Akterstag',335,125,'Akterstaget går från mastens övre del ner mot aktern och hindrar masten från att falla framåt. Tillsammans med förstaget stöttar det masten i båtens längdriktning. På en ketch kan akterstaget vara delat för att gå fritt från mesanmasten.'],
+    ['Vant',379,252,'Vanten är vajrar som stöttar masten i sidled. De sitter fast på båda sidor av båten. Följ ett vant från masttoppen, över spridaren och ner till fästet vid däcket. Vant och stag hör till den stående riggen.'],
+    ['Spridare',384,158,'Spridarna är armar som sticker ut från masten. De håller ut vanten från masten så att vanten får en bättre vinkel för att stötta den i sidled.'],
+    ['Lattor',172,176,'Lattor, eller segellattor, är böjliga stavar som sitter i sydda fickor i seglet. Här ser du två i mesanen. De stöttar akterliket, seglets bakre kant, så att det håller formen och inte fladdrar lika lätt. Även storseglet kan ha lattor.']
+  )
   const side=$('yacht').innerHTML
   tours.push(['Sidovy',$('viewText').innerHTML,side,[
-    ['Skrov och styrning',[7,8,6,9,10]],['Rigg och linor',[0,14,15,3,4,11,5]],['Segel',[1,2,13,12]]
-  ]])
+    ['Skrov och styrning',[7,8,6,9,10]],['Master och bom',[0,14,15,4]],
+    ['Stående rigg',[3,16,17,18]],['Fall och skot',[11,5]],['Segel',[1,2,13,12,19]]
+  ],0])
   function add(name,desc,plan,items,groups){
     const first=parts.length
     const shapes=items.map(([title,x,y,text,shape],i)=>{
       parts.push([title,x,y,text])
       return '<g data-part="'+(first+i)+'">'+shape+'</g>'
     })
-    tours.push([name,desc,'<svg viewBox="0 0 640 500" aria-hidden="true" stroke="#19394f" stroke-width="2" stroke-linejoin="round">'+plan+shapes.join('')+'</svg>',groups.map(([label,ids])=>[label,ids.map(i=>first+i)])])
+    const sections=groups.map(([label,ids,shared=[]])=>[label,ids.map(i=>first+i).concat(shared)])
+    tours.push([name,desc,'<svg viewBox="0 0 640 500" aria-hidden="true" stroke="#19394f" stroke-width="2" stroke-linejoin="round">'+plan+shapes.join('')+'</svg>',sections,first])
   }
   add('Däck','Ovanifrån med fören åt höger och babord uppåt. Seglen är dolda för att du ska se däcket. Följ den orange förtampen och jämför med springet.',deckPlan,deckItems,[['Förtöjning',[0,1,2,3,14]],['Förskepp och räcken',[4,5,6,7,8]],['Sittbrunn och akter',[9,10,11,12,13]]])
-  add('Genomskärning','Titta in under däck. Hitta durken och följ sedan propelleraxeln från motorn ut genom skrovet. Placeringen varierar mellan båtar.',belowPlan,belowItems,[['Bo ombord',[0,1,2,3,4,5]],['Under durken',[6,7,8]],['Motor och utrustning',[9,10,11,12]]])
+  add('Genomskärning','Här är rodret borttaget så att du kan se propellern. Följ propelleraxeln från motorn ut genom skrovet. Placeringen varierar mellan båtar.',belowPlan,belowItems,[['Bo ombord',[0,1,2,3,4,5]],['Under durken',[6,7,8],[9]],['Motor och utrustning',[9,10,11,12]]])
   add('Förarplats','Du står vid ratten och tittar föröver. Tryck på ett instrument för att se vad det visar. Mätvärdena är exempel.',helmPlan,helmItems,[['Instrument',[0,1,2,3,4,5]],['Styrning och radio',[6,7,8]]])
   $('views').innerHTML=tours.map(([title],i)=>'<button onclick="startView('+i+')">'+title+'</button>').join('')
   $('delar').onclick=e=>{
     const target=e.target.closest('[data-part]')
-    if(target)selectPart(+target.dataset.part)
+    if(!target)return
+    selectPart(+target.dataset.part)
+    if(!game&&target.closest('#partNames')){
+      const panel=$('yacht').parentElement
+      const info=$('partInfo').getBoundingClientRect()
+      if(info.top<0||info.bottom>innerHeight){
+        const focusArea=panel.offsetHeight<=innerHeight?panel:$('partInfo')
+        focusArea.scrollIntoView({block:'nearest'})
+      }
+    }
   }
   $('play').onclick=()=>game?startView(view):beginGame()
   startView(0)
@@ -94,7 +120,7 @@ function startView(i,id){
   if(game){hasGenoa=game.genoa;hasMizzen=game.mizzen}
   game=null
   renderView(i)
-  selectPart(id??[0,16,31,44][i])
+  selectPart(id??tours[i][4])
 }
 function renderView(i){
   view=i
@@ -133,7 +159,7 @@ function selectPart(id){
   }
   if(view===0){
     if(id===13||id===2)hasGenoa=id===13
-    if(id===12)hasMizzen=true
+    if(id===12||id===19)hasMizzen=true
     rig()
   }
   document.querySelectorAll('#delar [data-part]').forEach(el=>{
@@ -143,6 +169,11 @@ function selectPart(id){
   })
   const pin=document.querySelector('#yacht button[data-part="'+id+'"]')
   $('partInfo').innerHTML='<h3>'+(game?'Rätt! ':pin.textContent+'. ')+parts[id][0]+'</h3><p>'+parts[id][3]+'</p>'
+  if(id===17||id===18){
+    const diagram=$('rigFront').content.firstElementChild.cloneNode(true)
+    diagram.querySelectorAll(id===17?'.shrouds':'.spreaders').forEach(el=>el.classList.add('highlight'))
+    $('partInfo').append(diagram)
+  }
   if(game){
     $('partInfo').insertAdjacentHTML('beforeend','<button id="advance">'+(game.step===7?'Visa resultat':'Nästa uppdrag →')+'</button>')
     $('advance').onclick=()=>{game.step++;askPart()}

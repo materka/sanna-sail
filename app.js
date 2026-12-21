@@ -26,14 +26,29 @@ try{
   const saved=JSON.parse(localStorage.segla||'[]')
   if(Array.isArray(saved))done=course.map((_,i)=>i).filter(i=>saved.includes(i))
 }catch{}
+const lessonSummaries=[
+  'Prova olika vinklar mot vinden.',
+  'Hitta rätt vinkel på storseglet.',
+  'Utforska krafterna på seglet och kölen.',
+  'Lär dig skillnaden mellan slag och gipp.'
+]
+const chapters=[
+  ...course.map(([name],i)=>['lektion-'+(i+1),name]),
+  ['delar','Båtens delar'],['kryss','Kryssegling'],['knopar','Knopskola']
+]
 function progress(){
-$('progress').innerHTML='<i style="--done:'+done.length*25+'%"></i>'+done.length+' av 4 klara'
-$('cards').innerHTML=course.map(([name],i)=>'<button class="'+(page===i?'active':'')+'" onclick="openLesson('+i+')"><small>0'+(i+1)+(done.includes(i)?' ✓':'')+'</small>'+name+'</button>').join('')
+  $('progress').innerHTML=`<i style="--done:${100*done.length/course.length}%"></i>${done.length} av ${course.length} klara`
+  $('cards').innerHTML=course.map(([name],i)=>{
+    const number=done.includes(i)?'<span class="complete" aria-label="Klar">✓</span>':`<span>0${i+1}</span>`
+    return `<a href="#${chapters[i][0]}">${number}<span>${name}<span>${lessonSummaries[i]}</span></span></a>`
+  }).join('')
+  const remaining=course.findIndex((_,i)=>!done.includes(i))
+  $('resume').href=remaining<0?'#delar':'#'+chapters[remaining][0]
+  $('resume').textContent=remaining<0?'Till övningarna →':done.length?'Fortsätt kursen →':'Börja kursen →'
 }
 function icon(a){return '<svg width="38" height="38" viewBox="-20 -20 40 40"><path d="M-15 -17v11m-4 -4 4 4 4 -4" fill="none" stroke="#ef6233" stroke-width="2"/><g transform="rotate('+a+')"><path d="M0 -17Q-10 -5 -5 14H5Q10 -5 0 -17" fill="#e1edef" stroke="#16384b" stroke-width="1.6"/><path d="M0 -11V10L-5 5Z" fill="#15394d"/></g></svg>'}
-function openLesson(i,initial=false){
+function openLesson(i){
 page=i
-if(!initial && location.hash)history.replaceState(null,'',location.href.split('#')[0])
 $('related').href=i===3?'#kryss':'#delar'
 $('related').textContent=['Lär känna båtens delar →','Hitta bommen och storskotet →','Se kölen under vattenlinjen →','Öva på att kryssa →'][i]
 $('related').onclick=()=>{if(i<3)startView(0,[0,5,9][i])}
@@ -47,13 +62,15 @@ range.max=max
 range.value=start
 $('scale').innerHTML=Array.from({length:i>=2?max:5},(_,k)=>'<span>'+(i>=2?k+1:Math.round(max*k/4)+'°')+'</span>').join('')
 $('options').innerHTML=rows.map(([t,s,v],k)=>'<button onclick="choose('+v+')">'+(i===0?icon(v):'')+t+'<span>'+s+'</span></button>').join('')
-$('next').textContent=i===3?'Till övningarna →':'Nästa lektion →'
-progress();draw();window.scrollTo(0,0)
+draw()
 }
 function choose(v){range.value=v;draw()}
-$('next').onclick=()=>{if(!done.includes(page))done.push(page)
-try{localStorage.segla=JSON.stringify(done)}catch{}
-progress();if(page<3)openLesson(page+1);else location.hash="delar"}
+$('next').onclick=()=>{
+  if($('lesson').hidden||done.includes(page))return
+  done.push(page)
+  try{localStorage.segla=JSON.stringify(done)}catch{}
+  progress()
+}
 $('reset').onclick=()=>choose(course[page][4])
 range.oninput=draw
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
@@ -89,7 +106,7 @@ $('words').onclick=()=>{
 $('content').innerHTML='<h2>Ordlista</h2><input id="lookup" type="search" aria-label="Sök i ordlistan" placeholder="Sök efter ord eller förklaring"><select id="topic" aria-label="Ämne"></select><div id="matches" aria-live="polite"></div><dl>'+Object.entries({'Verklig vind':'Vind utan bidraget från båtens egen rörelse. Jämför med skenbar vind.',Fartvind:'Vind som upplevs på grund av båtens rörelse. Den kommer rakt framifrån när du färdas rakt fram i vindstilla väder.',Block:'Beslag med en eller flera trissor som leder en lina.',Bukt:'En böjd del av en lina.',Tamp:'En ände av en lina. Ordet används också om en kort lina.',Knop:'En knut på en lina. Som fartmått är en knop en nautisk mil per timme, alltså 1,852 km/h.',Ketch:'Tvåmastad segelbåt med en högre stormast förut och en lägre mesanmast akterut, framför roderaxeln.',Bärga:'Ta ner ett segel.',Akter:'Båtens bakre del.',Babord:'Vänster sida när du ser framåt.',Bom:'Stången längs storseglets nederkant.',Falla:'Styra bort från vinden.',Fock:'Försegel framför masten.',För:'Båtens främre del.',Gipp:'Vända med aktern genom vinden.',Bidevind:'Segling med vinden snett framifrån.',Halvvind:'Segling med vinden ungefär tvärs in från sidan.',Slör:'Segling med vinden snett bakifrån.',Läns:'Segling med vinden ungefär akterifrån. Vid plattläns kommer den rakt bakifrån.',Avdrift:'Rörelse åt sidan genom vattnet, oftast mot lä.', 'Skenbar vind':'Vinden du upplever ombord när den verkliga vinden kombineras med fartvinden.',Köl:'Del under skrovet som motverkar avdrift.',Lova:'Styra närmare vinden.',Lä:'Sidan bort från vinden.',Lovart:'Sidan vinden kommer från.',Skot:'Lina som reglerar ett segels läge.',Slag:'Vändning med fören genom vinden.',Storsegel:'Huvudseglet akter om masten.',Styrbord:'Höger sida när du ser framåt.',Trim:'Inställning av segel och rigg.',Vindöga:'Riktningen rakt mot vinden.','Kryssa eller kryssegla':'Segla bidevind i sicksack mot ett mål i lovart genom att göra slag.',...extraWords,...Object.fromEntries(parts.map(([name,x,y,description])=>[name,description]))}).sort(([a],[b])=>a.localeCompare(b,'sv')).map(([t,d])=>'<dt>'+t+'</dt><dd>'+d+'</dd>').join('')+'</dl>'
 const categories={
   'Vind och manövrer':'Bidevind|Halvvind|Slör|Läns|Avdrift|Skenbar vind|Verklig vind|Fartvind|Lova|Falla|Lovart|Lä|Slag|Gipp|Vindöga|Kryssa eller kryssegla|Babord|Styrbord|Trim',
-  'Rigg och segel':'Ketch|Stormast|Mesanmast|Mesan|Storsegel|Fock|Genua|Förstag|Vant|Spridare|Akterstag|Bom|Mesanbom|Dirk|Kick|Skot|Storskot|Fall|Bärga|Rev|Revlina|Genuarulle|Lattor|Telltales|Skotråtta|Avlastare|Vinsch|Block|Windex',
+  'Rigg och segel':'Ketch|Stormast|Mesanmast|Mesan|Storsegel|Fock|Genua|Stående rigg|Förstag|Vant|Spridare|Akterstag|Akterlik|Lattficka|Bom|Mesanbom|Dirk|Kick|Skot|Storskot|Fall|Bärga|Rev|Revlina|Genuarulle|Lattor|Telltales|Skotråtta|Avlastare|Vinsch|Block|Windex',
   'Knopar och förtöjning':'Pålstek|Dubbelt halvslag|Åtta|Skotstek|Råbandsknop|Belägga på knap|Förtöjningslina|Fendrar|Förtamp|Aktertamp|Knap|Spring|Ankare|Ankarspel|Ankarkätting|Bukt|Tamp',
   'Navigation och styrning':'Kompass|Vindinstrument|Ekolod|Logg|Autopilot|Plotter|Ratt|VHF-radio|Motorreglage|Rorkult|Roder|Roderaxel|Navigationsbord|Knop',
   'Säkerhet':'Livboj|Brandsläckare|Flytväst|Livflotte|Säkerhetssele|Livlina|Nödraket|Lanternor|Radarreflektor|Första hjälpen',
@@ -125,6 +142,8 @@ const questions=[
 ['Vilken lina hissar du seglet med?',['Skotet','Fallet'],1,'Fallet hissar seglet. Skotet styr seglets läge.'],
 ['Vad heter seglet på den mindre masten akter om stormasten?',['Genua','Fock','Mesan'],2,'Mesanen sitter på mesanmasten. Genuan är ett stort försegel.'],
 ['Vilken del vrider du för att styra båten genom vattnet?',['Kölen','Rodret','Bommen'],1,'Rodret ändrar vattenflödets riktning och får båten att svänga.'],
+['Vad stöttar masten i sidled?',['Fallet','Vanten','Förstaget'],1,'Vanten går från masten till båtens båda sidor. Spridarna håller ut vanten från masten.'],
+['Vad kallas stavarna som hjälper mesanseglet att hålla formen?',['Lattor','Spridare','Stag'],0,'Segellattorna sitter i fickor i seglet och stöttar akterliket, seglets bakre kant.'],
 ['Vilken knop kan hindra ett skot från att löpa ur ett block?',['Råbandsknop','Åtta','Dubbelt halvslag'],1,'Åttan är en stoppknop. Kontrollera att den är stor nog för öppningen.'],
 ['Vad passar en råbandsknop till?',['Binda om ett paket','Skarva en belastad bogserlina','Göra en fast ögla'],0,'Råbandsknopen är en bindknop. Den kan slå om och glida när två linor dras isär.']
 ]
@@ -133,7 +152,7 @@ if(!modal.open)modal.showModal()
 const box=$('content');modal.scrollTop=0
 if(i===questions.length){box.innerHTML='<h2>'+score+' av '+questions.length+' rätt</h2><button onclick="quiz()">Försök igen</button>';return}
 let [q,answers,key,why]=questions[i]
-const topic=i<3?'Vind och trim':i<6?'Manövrer':i<10?'Ketchen':'Knopar'
+const topic=i<3?'Vind och trim':i<6?'Manövrer':i<12?'Ketchen':'Knopar'
 box.innerHTML='<small>'+topic+' · Fråga '+(i+1)+' av '+questions.length+'</small><h2>'+q+'</h2>'+answers.map(t=>'<button>'+t+'</button>').join('')
 box.querySelectorAll('button').forEach((el,j)=>el.onclick=()=>{
 box.querySelectorAll('button').forEach(b=>b.disabled=true)
@@ -144,7 +163,7 @@ box.lastChild.onclick=()=>quiz(i+1,score+Number(j===key))})
 $('test').onclick=()=>quiz()
 let hasGenoa=false,hasMizzen=true
 function rig(){
-  for(const [id,visible] of [[2,!hasGenoa],[13,hasGenoa],[12,hasMizzen]]){
+  for(const [id,visible] of [[2,!hasGenoa],[13,hasGenoa],[12,hasMizzen],[19,hasMizzen]]){
     document.querySelectorAll('#yacht [data-part="'+id+'"]').forEach(el=>el.style.display=visible?'':'none')
   }
   $('genoa').textContent=hasGenoa?'Visa fock':'Visa genua'
@@ -153,24 +172,23 @@ function rig(){
 $('genoa').onclick=()=>selectPart(hasGenoa?2:13)
 $('mizzen').onclick=()=>{hasMizzen=!hasMizzen;selectPart(hasMizzen?12:14)}
 const parts=[
-['Stormast',301,72,'Den främre och högsta av ketchens två master bär storseglet. Jämför med den lägre mesanmasten längre akterut.'],
-['Storsegel',247,205,'Det stora seglet bakom masten ger båten drivkraft. Du ändrar dess vinkel mot vinden med storskotet.'],
-['Fock',392,236,'Förseglet framför masten bidrar till framåtdrivet och påverkar luftflödet runt storseglet. Du trimmar det med fockskoten.'],
-['Förstag',406,145,'En vajer från masten till fören håller emot när masten dras bakåt. På många båtar sitter fockens framkant fast i förstaget.'],
-['Bom',254,303,'Stången som sticker ut bakåt från masten håller ut storseglets nederkant. När bommen svänger följer seglet med.'],
-['Storskot',192,324,'Linan mellan bommen och båten reglerar storseglets läge. När du drar in skotet kommer bommen närmare båtens mitt.'],
-['Ruff',315,333,'Utrymmet under rufftaket ger skydd mot väder och vind. Här kan det finnas sovplatser och ett litet kök som kallas pentry.'],
-['Skrov',388,377,'Båtens kropp tränger undan vatten och ger flytkraft. Formen påverkar hur lätt båten rör sig genom vattnet.'],
-['Däck',499,343,'Ytan ovanpå skrovet ger besättningen en plats att röra sig på och hjälper till att hålla vatten ute.'],
-['Köl',303,437,'Fenan under skrovet bromsar avdriften åt sidan. På den här kölbåten hjälper tyngden längst ner också båten att räta upp sig när den lutar.'],
-['Roder',81,424,'Roderaxeln syns som en mörk linje bakom mesanmasten. När du vrider rodret med ratten via styrsystemet ändrar vattnet riktning runt roderbladet. Kraften på bladet får båten att svänga.']
+['Stormast',421,72,'Den främre och högsta av ketchens två master bär storseglet. Jämför med den lägre mesanmasten längre akterut.'],
+['Storsegel',319,216,'Det stora seglet bakom masten ger båten drivkraft. Du ändrar dess vinkel mot vinden med storskotet.'],
+['Fock',481,247,'Förseglet framför masten bidrar till framåtdrivet och påverkar luftflödet runt storseglet. Du trimmar det med fockskoten.'],
+['Förstag',491,159,'Förstaget är en vajer som går från masten till fören. Det hindrar masten från att falla bakåt. Akterstaget håller emot åt andra hållet. På många båtar sitter fockens framkant fast i förstaget.'],
+['Bom',301,285,'Stången som sticker ut bakåt från masten håller ut storseglets nederkant. När bommen svänger följer seglet med.'],
+['Storskot',258,323,'Linan mellan bommen och båten reglerar storseglets läge. När du drar in skotet kommer bommen närmare båtens mitt.'],
+['Ruff',342,333,'Utrymmet under rufftaket ger skydd mot väder och vind. Här kan det finnas sovplatser och ett litet kök som kallas pentry.'],
+['Skrov',409,370,'Båtens kropp tränger undan vatten och ger flytkraft. Formen påverkar hur lätt båten rör sig genom vattnet.'],
+['Däck',510,326,'Ytan ovanpå skrovet ger besättningen en plats att röra sig på och hjälper till att hålla vatten ute.'],
+['Köl',290,428,'Den här ketchen är långkölad. Skrovet övergår mjukt i kölen, som löper längs en stor del av båten. Den minskar avdriften åt lä. Barlasten långt ner i kölen hjälper båten att räta upp sig när den lutar.'],
+['Roder',163,424,'Det rundade roderbladet sitter i kölens akterkant. Den mörka, sneda linjen visar roderaxeln. När du vrider rodret med ratten via styrsystemet ändrar vattnet riktning runt roderbladet. Kraften på bladet får båten att svänga.']
 ]
 parts.push(
-['Fall',308,131,'Ett fall är en lina som hissar ett segel och håller det uppe. Här ser du storfallet. Kom ihåg att fallet hissar och skotet styr seglets läge.'],
-['Mesan',104,237,'Mesanen är seglet på mesanmasten. Den bidrar till framdriften och påverkar hur gärna båten vill lova. Prova att bärga seglet. Masten står kvar.'],
-['Genua',380,258,'Genuan är ett försegel som överlappar storseglet och når akter om masten. Jämför med focken genom att växla mellan dem. Den större segelytan kan ge mer kraft i svag vind.'],['Mesanmast',146,161,'Ketchens lägre mast står mellan stormasten och roderaxeln. Den bär mesanen. När du bärgar mesanen tar du ner seglet men lämnar masten på plats.'])
+['Fall',428,126,'Ett fall är en lina som hissar ett segel och håller det uppe. Här ser du storfallet. Kom ihåg att fallet hissar och skotet styr seglets läge.'],
+['Mesan',183,256,'Mesanen är seglet på mesanmasten. De korta stavarna vid seglets bakre kant kallas lattor. Den bidrar till framdriften och påverkar hur gärna båten vill lova. Prova att bärga seglet. Masten står kvar.'],
+['Genua',464,256,'Genuan är ett försegel som överlappar storseglet och når akter om masten. Jämför med focken genom att växla mellan dem. Den större segelytan kan ge mer kraft i svag vind.'],['Mesanmast',232,155,'Ketchens lägre mast står mellan stormasten och roderaxeln. Den bär mesanen. När du bärgar mesanen tar du ner seglet men lämnar masten på plats.'])
 initTour()
-openLesson(0,true)
 const legs=[
   [270,353,45,'Segla bidevind','Vinden kommer från babord. Styrbord är i lä. Följ den streckade kursen mot första vändningen.'],
   [345,278,45,'Påbörja slaget','Lova för att slå. Fören vrids mot vinden medan båten fortfarande har fart.'],
@@ -199,4 +217,39 @@ function showLeg(n){
 $('prevLeg').onclick=()=>showLeg(leg-1)
 $('nextLeg').onclick=()=>showLeg((leg+1)%legs.length)
 showLeg(0)
-if(['#delar','#kryss','#lessons','#knopar'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
+
+$('finish').onclick=$('review').onclick=()=>quiz()
+
+function showChapter(){
+  const index=chapters.findIndex(([id])=>location.hash==='#'+id)
+  const overview=index===-1
+  const lesson=!overview&&index<course.length
+  const active=overview?'overview':lesson?'lesson':chapters[index][0]
+  for(const panel of document.querySelectorAll('main > section, #overview')){
+    panel.hidden=panel.id!==active
+  }
+  $('home').setAttribute('aria-current',overview?'page':'false')
+  $('pager').hidden=overview
+  if(lesson)openLesson(index)
+  if(!overview){
+    const previous=chapters[index-1], next=chapters[index+1]
+    $('prev').href=previous?'#'+previous[0]:'#lessons'
+    $('prev').textContent='← '+(previous?previous[1]:'Kursöversikt')
+    $('next').hidden=!next
+    $('finish').hidden=!!next
+    if(next){
+      $('next').href='#'+next[0]
+      $('next').textContent=next[1]+' →'
+    }
+  }
+  if(modal.open)modal.close()
+  document.title=(overview?'Kursöversikt':chapters[index][1])+' · Sannas Seglarskola'
+  const heading=$(active).querySelector('h1')
+  heading.tabIndex=-1
+  heading.focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+progress()
+history.scrollRestoration='manual'
+window.addEventListener('hashchange',showChapter)
+showChapter()
