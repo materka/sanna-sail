@@ -16,6 +16,10 @@ function practiceArt(kind,settings={}){
     path('M0-51Q-30-13-17 42Q0 48 17 42Q30-13 0-51Z',c)+
     path('M0-38Q-17-7-12 12H12Q17-7 0-38',cream,cream,1)+
     rect(-10,19,20,16,'#ffe0ae',3)+circle(0,-1,4,ink)+'</g>'
+  // Local x is starboard. The main boom points to leeward.
+  const sailingBoat=(x,y,heading,side,color=orange)=>boat(x,y,heading,color)+
+    `<g transform="translate(${x} ${y}) rotate(${heading}) scale(${side} 1)">`+
+    path('M0 -7Q22 4 14 29Z',cream,ink,2)+line('M0 -7L14 29',ink)+'</g>'
   const wind=label(54,34,'Vind')+[23,54,85].map(x=>arrow(x,44,180,33)).join('')
   const ripples=Array.from({length:36},(_,i)=>path('M'+(i*137%558)+' '+(i*53%253)+'q11 -4 22 0t22 0','none','#c4eeeb',2)).join('')
   const ring=(x,y)=>circle(x,y,37,cream,ink,2)+circle(x,y,27,'none','#ed6232',18).replace('/>',' stroke-dasharray="20 22.41"/>')+circle(x,y,17,sea,ink,2)
@@ -47,7 +51,7 @@ function practiceArt(kind,settings={}){
     case 'mob':
       alt='En person i vattnet, en livboj och en båt. Den streckade linjen visar siktlinjen.'
       art=boat(123,115,22,ink,1.52)+path('M115 154L426 106','none',ink,3,'stroke-dasharray="7 9"')+
-        ring(312,176)+circle(436,84,20,'#9b5b39')+
+        ring(370,174)+circle(436,84,20,'#9b5b39')+
         path('M401 133Q405 98 436 105Q470 98 475 133Z','#ff7839')+
         path('M404 120L382 81m85 40 31-23','none',ink,11)+path('M379 133q20-6 40 0t40 0t40 0','none',cream,6)
       break
@@ -80,7 +84,7 @@ function practiceArt(kind,settings={}){
         path('M164 184V78M321 185V17L466 173M164 156H54M321 153H181','none',ink,4)+
         path('M321 17l-39 6 39 5Z',orange,'none')+
         path('M331 39L451 167Q390 169 339 146Z',cream)+
-        (main==='none'?'':path('M314 '+top+'Q238 '+(top+28)+' 187 149H314Z',cream)+path('M210 130H314V139H202Z','#fa6d3c','none'))+
+        (main==='none'?'':path('M314 '+top+'Q238 '+(top+28)+' 187 149H314Z',cream)+path(main==='reef'?'M230 130H314V139H217Z':'M210 130H314V139H202Z','#fa6d3c','none'))+
         (mizzen?path('M158 88Q95 117 62 152H158Z',cream)+path('M88 131l52 1m-40-12 35 1','none','#98582d'):'')+
         path('M192 187L210 168H295L324 185Z',cream)+
         path('M37 173Q262 190 489 166L440 198H122Z',ink)+
@@ -92,27 +96,27 @@ function practiceArt(kind,settings={}){
     }
     case 'cross':
       alt='Vind uppifrån. Orange båt går snett uppåt åt höger och blå båt snett uppåt åt vänster.'
-      art=wind+boat(145,190,45)+boat(415,190,-45,blue)+arrow(188,147,45,105,ink,true)+arrow(372,147,-45,105,ink,true)+meet(280,55)
+      art=wind+sailingBoat(145,190,45,1)+sailingBoat(415,190,-45,-1,blue)+label(52,164,'Du')+arrow(188,147,45,105,ink,true)+arrow(372,147,-45,105,ink,true)+meet(280,55)
       break
     case 'same':
       alt='Vind uppifrån. Orange ligger i lovart och seglar snett ner åt höger, blå ligger i lä och går snett upp åt höger.'
-      art=wind+boat(166,48,110)+boat(166,212,70,blue)+arrow(224,69,110,150,ink,true)+arrow(224,191,70,150,ink,true)+meet(391,130)
+      art=wind+sailingBoat(166,48,110,1)+sailingBoat(166,212,70,1,blue)+label(264,36,'Du')+arrow(224,69,110,150,ink,true)+arrow(224,191,70,150,ink,true)+meet(391,130)
       break
     case 'pass':
       alt='Den orange segelbåten närmar sig den blå motorbåten rakt akterifrån.'
-      art=boat(134,126,90)+boat(364,126,90,blue)+arrow(202,126,90,92,ink,true)+arrow(430,126,90,56,ink,true)+label(134,202,'7 knop')+label(364,202,'4 knop')
+      art=boat(134,126,90)+boat(364,126,90,blue)+arrow(202,126,90,92,ink,true)+arrow(430,126,90,56,ink,true)+label(134,202,'Du · 7 knop')+label(364,202,'4 knop')
       break
     case 'channel':
-      alt='En stor båt går längs farleden. En orange båt vill korsa längre fram.'
+      alt='En stor båt går längs farleden. Den orange segelbåten befinner sig utanför leden och vill korsa längre fram.'
       art=rect(0,46,560,111,'#62b6bd')+path('M0 46H560M0 157H560','none',cream,3,'stroke-dasharray="12 8"')+
         path('M55 71H211Q251 72 273 102Q252 131 211 132H55Z',ink)+rect(65,76,33,51,cream)+
         [110,145,180].map(x=>rect(x,81,29,41,'#89b2bf')).join('')+
-        arrow(286,102,90,155,ink,true)+boat(421,212,0,orange,.73)+arrow(421,162,0,132,orange,true)
+        arrow(286,102,90,155,ink,true)+boat(421,212,0,orange,.73,false)+label(311,219,'Du',20)+path('M362 211H389','none',ink,2)+label(407,31,'Trång farled',18)
       break
     case 'dock':
     case 'mooring':
       alt=kind==='dock'?'Båten med fören åt höger pressas mot bryggan av vinden.':'Fören åt höger. Spring A går bakåt från fören och B framåt från aktern.'
-      art=pier+moored+[204,239,307,342].map(x=>rect(x,79,20,25,cream,8)).join('')
+      art=pier+moored+[[204,91],[239,89],[307,95],[342,104]].map(([x,y])=>line('M'+(x+10)+' '+(y+12)+'v17',ink)+rect(x,y-12,20,25,cream,8)).join('')
       if(kind==='dock')art+=[124,436].map(x=>arrow(x,236,0,57)).join('')+label(280,238,'Vind mot bryggan')
       else art+=line('M191 104L55 26M383 114L510 26',ink)+line('M383 114L142 26',orange)+line('M191 104L425 26',blue)+
         [55,142,425,510].map(x=>circle(x,26,8)).join('')+
@@ -158,7 +162,7 @@ function practiceArt(kind,settings={}){
         [[4,6],[6,10],[9,15]].map(([avg,gust],i)=>{
           const x=123+155*i
           return rect(x-38,199-avg*8,34,avg*8,blue,4)+rect(x+4,199-gust*8,34,gust*8,orange,4)+label(x-21,190-avg*8,avg)+label(x+21,190-gust*8,gust)+label(x,228,['08.00','12.00','16.00'][i],19)
-        }).join('')+label(207,252,'Blå · medel',16,blue)+label(353,252,'Orange · byar',16,'#993b14')
+        }).join('')+label(207,250,'Blå · medel',16,blue)+label(353,250,'Orange · byar',16,'#993b14')
       break
   }
   return `<svg viewBox="0 0 560 260" role="img" aria-label="${alt}" stroke-linejoin="round" stroke-linecap="round">${rect(0,0,560,260,sea)}${ripples}${art}</svg>`

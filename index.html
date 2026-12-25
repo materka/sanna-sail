@@ -2,7 +2,7 @@
 <html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sannas Seglarskola</title><link rel="icon" href="sanna.png">
 <!-- Byt versionsnumret i filens URL när du uppdaterar CSS, JavaScript eller SVG. -->
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=11">
 <body>
 <header>
   <nav aria-label="Huvudmeny">
@@ -17,7 +17,7 @@
   <div class="welcome">
     <div>
       <h1>Lär dig segla</h1>
-      <p>Upptäck hur vinden driver båten framåt och öva på att segla en långkölad ketch.</p>
+      <p>Lär dig läsa vinden, ställa in seglen och vända med en ketch – en segelbåt med två master.</p>
       <a id="resume" class="primary" href="#lektion-1">Börja kursen →</a>
       <a class="jump" href="#fordjupning">Fördjupning ↓</a>
     </div>
@@ -33,7 +33,7 @@
       <div class="entries">
         <a href="#delar">
           <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 23h28l-5 5H7zM18 20V3L5 20zm3 0V8l7 12z"/></svg>
-          <span>Båtens delar<span>Utforska ketchen och hitta rätt del.</span></span>
+          <span>Båtens delar<span>Utforska ketchen och repetera delarnas funktion.</span></span>
         </a>
         <a href="#kryss">
           <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><path d="M14 25 6 19l17-8-7-6m0 7V4l8 1"/><circle cx="16" cy="27" r="3"/></svg>
@@ -41,19 +41,23 @@
         </a>
         <a href="#knopar">
           <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C13 5 9 27 20 27C32 27 30 12 21 12C13 12 13 27 3 27M29 5C20 5 21 17 12 17C3 17 3 5 12 5Q17 5 18 10"/></svg>
-          <span>Knopskola<span>Knyt fem knopar steg för steg.</span></span>
+          <span>Knopskola<span>Öva sex knopar och beläggning på knap.</span></span>
         </a>
-        <button id="review">
-          <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="m10 16 4 4 8-9"/></svg>
-          <span>Kunskapstest<span>Testa vad du har lärt dig.</span></span>
-        </button>
+
       </div>
     </div>
   </div>
   <div class="groupTitle"><h2 id="fordjupning">Fördjupning</h2><span id="practiceCount"></span></div>
   <div id="modules"></div>
+  <div class="groupTitle"><h2>Repetition och egen fördjupning</h2></div>
+  <div class="entries wrapUp"><button id="review">
+          <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="m10 16 4 4 8-9"/></svg>
+          <span>Kunskapstest<span>20 slumpade frågor från nio ämnen. Repetera det du missar.</span></span>
+        </button>
+    <a href="#simulator"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M22 7l-4 12-9 6 4-12Z"/></svg><span>Seglingssimulator<span>Jämför verklig och skenbar vind i din egen takt.</span></span></a>
+  </div>
 </div>
-<section id="lesson" hidden><article><small id="number"></small><h1 id="title"></h1><p id="intro"></p><div id="options"></div><a id="related"></a></article>
+<section id="lesson" hidden><article><small id="number"></small><h1 id="title"></h1><p id="intro"></p><div id="options"></div><div class="lessonWords"><b>Slå upp i ordlistan</b><div id="terms"></div></div><a id="related"></a><a id="lessonLink" hidden></a></article>
 <div class="panel"><div class="sea">
 <svg id="map" viewBox="-320 -210 640 420" aria-label="Ketch sedd uppifrån med vind från bildens överkant">
 <defs>
@@ -65,29 +69,29 @@
 <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-51 -194v29m-6 -6 6 6 6 -6M0 -194v29m-6 -6 6 6 6 -6M51 -194v29m-6 -6 6 6 6 -6"/></g>
 <g transform="translate(0 10)">
 <g id="wake"></g><path id="noGo" d="M0 0L-97 -116A151 151 0 0 1 97 -116Z" fill="#ffb28e" opacity=".52"/>
-<circle r="151" stroke="white" stroke-opacity=".85" stroke-width="1.5" fill="#087788" fill-opacity=".08"/>
+<g id="bearingScale"><circle r="151" stroke="white" stroke-opacity=".85" stroke-width="1.5" fill="#087788" fill-opacity=".08"/>
 <g id="ticks"></g><path d="M0 -151V151M-151 0H151" stroke="white" stroke-dasharray="4 6" opacity=".8"/>
 <g fill="#114a5a" font-size="13" font-weight="bold" text-anchor="middle"><text y="-158">0°</text><text x="174" y="5">90°</text><text x="-174" y="5">90°</text><text y="174">180°</text></g>
 <path id="arc" fill="none" stroke="#ff6234" stroke-width="5" stroke-linecap="round"/>
-<g id="boat">
-<path d="M0 -151V-60" stroke="white" stroke-width="2" stroke-dasharray="5 4"/>
+</g><g id="boat">
+<g id="bearingPointer"><path d="M0 -151V-60" stroke="white" stroke-width="2" stroke-dasharray="5 4"/>
 <circle cy="-151" r="10" stroke="white" stroke-width="3" fill="#fa612e"/>
-<path d="M0 -84Q-36 -45 -19 70Q0 77 19 70Q36 -45 0 -84" fill="url(#deck)" stroke="#12374a" stroke-width="2"/>
+</g><g id="hullDetails"><path d="M0 -84Q-36 -45 -19 70Q0 77 19 70Q36 -45 0 -84" fill="url(#deck)" stroke="#12374a" stroke-width="2"/>
 <path d="M0 -70Q-27 -30 -15 64H15Q27 -30 0 -70" fill="none" stroke="#ae8359" stroke-width="3"/>
 <rect x="-12" y="22" width="24" height="39" rx="5" fill="#946449"/><path d="M-7 25V55H7V25" fill="#c99562" stroke="#f4d0a1" stroke-width="2"/>
 <circle cy="48" r="6" fill="none" stroke="#153249" stroke-width="2"/>
 <rect x="-13" y="-25" width="26" height="54" rx="9" fill="#fff" stroke="#b2c4cd"/><path d="M-12 -9H12V0H-12ZM-12 5H12V12H-12Z" fill="#163a51"/>
-<g id="jib" transform="translate(0 -72)"><path d="M0 0Q-25 34 0 64Z" fill="url(#cloth)" stroke="#a2baca"/></g>
+</g><g id="jib" transform="translate(0 -72)"><path d="M0 0Q-25 34 0 64Z" fill="url(#cloth)" stroke="#a2baca"/></g>
 <g id="mainSail" transform="translate(0 -15)"><path d="M0 0Q-34 40 0 89Z" fill="url(#cloth)" stroke="#94afbb"/><path d="M-14 25H0M-17 43H0M-14 64H0" stroke="#cad8da"/><path d="M0 0V90" stroke="#294559" stroke-width="3"/><circle r="5" fill="#18374a"/></g><g id="aftSail"><path d="M0 0Q-16 21 0 42Z" fill="url(#cloth)" stroke="#94afbb"/><path d="M0 0V43" stroke="#294559" stroke-width="2"/><circle r="4" fill="#18374a"/></g></g>
 </g></svg>
 <div class="wind">↓ &nbsp; Vind</div><button id="reset" aria-label="Återställ" title="Återställ">↺</button>
-</div><div class="controls"><div><label for="slider" id="label"></label><strong id="value"></strong></div><input id="slider" type="range"><div id="scale"></div><p id="angleNote" hidden>Vinklarna är exempel. Hur nära vinden du kan segla beror på båt, trim och sjö.</p><aside id="feedback" aria-live="polite"></aside></div></div></section>
+</div><div class="controls"><div><label for="slider" id="label"></label><strong id="value"></strong></div><input id="slider" type="range"><div id="scale"></div><aside id="feedback" aria-live="polite"></aside><p id="angleNote" hidden>Vinklarna är exempel. Hur nära vinden du kan segla beror på båt, trim och sjö.</p></div></div></section>
 <section id="delar" hidden>
-<div class="tourHead"><div><small>Övning 1 · Ombord på en ketch</small><h1>Ketchens delar</h1></div><button id="play">Hitta delen →</button><div id="views"></div></div><article><h2 id="viewTitle"></h2>
+<div class="tourHead"><div><small>Övning 1 · Ombord på en ketch</small><h1>Ketchens delar</h1></div><button id="play">Repetera utan namn</button><div id="views"></div></div><article><h2 id="viewTitle"></h2>
 <p id="viewText">Fören är åt höger. En <b>ketch</b> har en hög stormast och en lägre mesanmast akter om den. Mesanmasten står framför roderaxeln. Den här ketchen är <b>långkölad</b>. Följ skrovets rundning från fören ner till kölen. Längst akterut på kölen sitter rodret. Välj <b>Vant</b> för att se riggen framifrån.</p>
-<div id="partNames"></div></article>
+<div id="orientation"><b>Vilken sida är babord?</b><p>Titta mot fören. Babord är alltid till vänster. Vilken sida blir lovart när du slår?</p><a href="#kryss">Följ vindens sidbyte →</a></div><div id="partNames"></div></article>
 <div class="panel">
-<div id="challenge" hidden></div><div class="switches" id="rigControls"><button id="genoa">Visa genua</button><button id="mizzen">Bärga mesanen</button></div><div id="yacht">
+<div id="challenge" hidden><img src="sanna.png" alt="Sanna"><p>Vad heter delen och vad gör den? Fundera först och tryck sedan på bilden för att läsa förklaringen.</p></div><div class="switches" id="rigControls"><button id="genoa">Visa genua</button><button id="mizzen">Bärga mesanen</button></div><div id="yacht">
 <svg viewBox="0 0 640 500" aria-hidden="true">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9e2ec"/><stop offset="1" stop-color="#fff5da"/></linearGradient>
@@ -158,6 +162,11 @@
 </g>
 <path d="M0 385Q40 381 80 385T160 385T240 385T320 385T400 385T480 385T560 385T640 385" stroke="white" fill="none" stroke-width="3" pointer-events="none"/>
 </svg></div>
+<div id="partTools">
+  <button id="partPrev" aria-label="Föregående båtdel">←</button>
+  <button id="pinToggle" aria-controls="yacht">Dölj siffror</button>
+  <button id="partNext" aria-label="Nästa båtdel">→</button>
+</div>
 <div id="partInfo" aria-live="polite"></div>
 <template id="rigFront">
   <svg class="rigFront" viewBox="0 0 360 205" role="img" aria-label="Riggen framifrån. Vanten går från masttoppen över spridarna till båtens båda sidor.">
@@ -197,12 +206,13 @@
 <div id="legInfo" aria-live="polite"></div></div></section>
 <section id="knopar" hidden>
 <article><small>Övning 3 · Linor</small><h1>Knopskola</h1>
-<p>Ta fram två linor och ett skaft. Följ den orange tampen, alltså linans fria ände. Där linorna korsas ligger den obrutna linjen överst.</p>
+<p>Ta fram två linor, ett skaft och gärna en förtöjningsknap. Följ den orange tampen, alltså linans fria ände. Där linorna korsas ligger den obrutna linjen överst.</p>
 <div id="knotList"></div></article>
 <div class="panel"><div id="knotArt"></div>
+<div id="ropeKey"><span></span><b></b></div>
 <div class="switches"><button id="kBack">← Bakåt</button><button id="kReset">Börja om</button><button id="kNext">Nästa →</button></div>
 <div id="kText" aria-live="polite"></div>
-<details><summary>Kontrollera knopen</summary><p id="kCheck"></p><a id="kLink" target="_blank" rel="noopener">Se animerad knytning hos Animated Knots ↗</a></details></div>
+<details><summary>Kontrollera resultatet</summary><p id="kCheck"></p><a id="kLink" target="_blank" rel="noopener">Se animerad knytning hos Animated Knots ↗</a></details></div>
 </section>
 <section id="practice" hidden>
   <article>
@@ -210,7 +220,7 @@
     <h1 id="moduleName"></h1>
     <p id="moduleIntro"></p>
     <div id="situations" role="group" aria-label="Välj situation"></div>
-    <div id="references"></div>
+    <a id="caseLink" hidden></a><div id="references"></div>
   </article>
   <div class="panel" id="exercise">
     <div id="illustration"></div>
@@ -222,9 +232,34 @@
       <h3 id="promptText"></h3>
       <div id="decisions" role="group" aria-labelledby="promptText"></div>
       <div id="response" role="status"></div>
+      <details id="standOn" hidden>
+        <summary>Vad gör den blå båten?</summary>
+        <p>Den blå båten ska först hålla kurs och fart. Enligt regel 17 får den själv manövrera när det står klart att den orange båten inte väjer på lämpligt sätt.</p>
+        <p>Om båtarna kommer så nära att den orange båten inte längre kan avvärja kollisionen ensam måste den blå båten ingripa. Den orange båten har fortfarande skyldighet att hålla undan.</p>
+      </details>
+      <a id="caseReference" target="_blank" rel="noopener" hidden></a>
       <button class="primary" id="advanceCase" hidden></button>
     </div>
   </div>
+</section>
+<section id="simulator" hidden>
+<article><small>Fördjupning · Seglingssimulator</small>
+<h1>Vilken vind känner du ombord?</h1><div id="examples" aria-label="Vindexempel"></div>
+<p id="simQuestion"></p>
+<div id="simInputs"></div>
+<button id="simReset">Återställ exemplet</button>
+</article>
+<div class="panel">
+<svg id="simMap" viewBox="-250 -185 500 370" role="img" aria-label="Ketch med fören uppåt och två vindpilar">
+<circle r="146" stroke="white" fill="#ffffff30" stroke-width="2"/>
+<path d="M0 -146V146M-146 0H146" stroke="white" stroke-dasharray="4 5"/>
+<g fill="#15394d" font-size="15" font-weight="bold" text-anchor="middle"><text y="-158">För</text><text y="171">Akter</text><text x="-195" y="5">Babord</text><text x="195" y="5">Styrbord</text></g>
+<g id="simHull" transform="scale(.82)"></g>
+<g id="realArrow" fill="#14364b"><path d="M-5 -149H5V-94H15L0 -73L-15 -94H-5Z"/></g>
+<g id="feltArrow" fill="#d94717"><path d="M-4 -141H4V-97H12L0 -79L-12 -97H-4Z"/></g>
+</svg>
+<div id="simInfo" aria-live="polite"></div></div>
+<p class="simNote">Pilarna pekar dit luften rör sig. Pilarnas längd visar inte vindstyrkan. Du anger farten själv för att kunna jämföra samma kurs vid olika farter. Modellen räknar med rak färd utan ström eller avdrift. Segelställningen är schematisk.</p>
 </section>
 <div id="pager" hidden>
   <a id="prev"></a>
@@ -233,6 +268,8 @@
 </div>
 <footer><details><summary>Om kursen och källor</summary><p>Förenklad modell för övning. Öva manövrer och räddning ombord med en erfaren skeppare. Vindvinklarna är ungefärliga och varierar mellan båtar. Läs om ketchriggen i <a href="https://www.scoutinghawaii.org/wp-content/uploads/2025/01/sea-scout-manual.pdf#page=136">Sea Scout Manual</a>. Källor och fördjupning hos <a href="https://www.sjosportskolan.se/fritid/seglarordlista/">Sjösportskolan</a>, <a href="https://www.ussailing.org/news/jib-and-mainsail-trim-how-telltales-work/">US Sailing</a>, <a href="https://www.rya.org.uk/training/do-you-know-your-points-of-sail/">RYA</a> och <a href="https://physicstoday.aip.org/features/the-physics-of-sailing">Physics Today</a>. Knopskolan länkar till respektive knop hos <a href="https://www.animatedknots.com/">Animated Knots</a>.</p></details></footer></main>
 <dialog aria-label="Ordlista och kunskapstest"><button id="close" aria-label="Stäng">×</button><div id="content"></div></dialog>
-<script src="bilder.js?v=2"></script>
-<script src="fordjupning.js?v=2"></script>
-<script src="tour.js?v=2"></script><script src="app.js?v=2"></script><script src="knots.js?v=2"></script></body></html>
+<script src="bilder.js?v=11"></script>
+<script src="moln.js?v=11"></script>
+<script src="lanternor.js?v=11"></script>
+<script src="fordjupning.js?v=11"></script>
+<script src="tour.js?v=11"></script><script src="app.js?v=11"></script><script src="knots.js?v=11"></script><script src="simulator.js?v=11"></script><script src="quiz.js?v=11"></script></body></html>

@@ -1,0 +1,303 @@
+// Run with Node and playwright-core installed. Uses isolated Edge sessions.
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+const url=process.env.COURSE_URL||require('node:url').pathToFileURL(__dirname+'/index.html').href
+async function check(browser,width){
+  const p=await browser.newPage({viewport:{width,height:860},hasTouch:width<600})
+  const errors=[]
+  p.on('pageerror',e=>{errors.push(e.message);console.error(e.stack)})
+  p.setDefaultTimeout(3000)
+  const click=s=>width<600?p.tap(s):p.click(s)
+  const go=async hash=>{
+    await p.goto(url+'#'+hash)
+    await p.waitForFunction(id=>location.hash.startsWith('#'+id+'/')&&document.querySelector('#practice:not([hidden])'),hash)
+  }
+
+  await p.goto(url)
+  await click('#cards a:nth-child(3)')
+  await p.waitForSelector('#slider')
+  await p.press('#slider','End')
+  assert.equal(await p.inputValue('#slider'),'3')
+  await click('#home')
+  await p.waitForSelector('#resume')
+  await p.reload()
+  assert.equal(await p.getAttribute('#resume','href'),'#lektion-3')
+  await click('#resume')
+  await p.waitForSelector('#slider')
+  assert.equal(await p.inputValue('#slider'),'3')
+  await click('#home')
+  await p.evaluate(()=>{
+    localStorage.segla='[0,1,2,3]'
+    localStorage.setItem('seglarskola.övningar','["ketch/0","hamn/2"]')
+  })
+  await p.reload()
+  await p.reload()
+  assert.deepEqual(await p.evaluate(()=>[...solvedCases]),['ketch/balans','hamn/knap'])
+  assert.equal(await p.locator('#modules a').count(),5)
+  await click('#cards a:nth-child(2)')
+  await p.waitForSelector('#lessonLink')
+  await p.press('#slider','End')
+  assert.equal(await p.inputValue('#slider'),'90')
+  await click('#terms button')
+  assert.equal(await p.locator('dt:visible').count(),1)
+  await click('#close')
+  await click('#lessonLink')
+  await p.waitForSelector('#mainsheet')
+  for(const main of ['full','reef','none'])for(const mizzen of ['set','down'])for(const wind of ['normal','strong']){
+    await p.selectOption('#mainsheet',main)
+    await p.selectOption('#mizzenSail',mizzen)
+    await p.selectOption('#breeze',wind)
+    assert(await p.innerText('#balance'))
+  }
+  await click('#situations button:nth-child(2)')
+  await click('#situations button:first-child')
+  assert.equal(await p.inputValue('#mainsheet'),'none')
+  assert.equal(await p.inputValue('#mizzenSail'),'down')
+  assert.equal(await p.inputValue('#breeze'),'strong')
+  await click('#resetTrim')
+  assert.equal(await p.inputValue('#mainsheet'),'full')
+  assert.equal(await p.inputValue('#mizzenSail'),'set')
+  assert.equal(await p.inputValue('#breeze'),'normal')
+  await p.goBack()
+  await p.waitForSelector('#slider')
+  assert.equal(await p.inputValue('#slider'),'90')
+  await click('#related')
+  await click('#pinToggle')
+  assert.equal(await p.locator('#yacht button:visible').count(),0)
+  for(let i=1;i<=4;i++){
+    await click('#views button:nth-child('+i+')')
+    const initial=await p.innerText('#partInfo h3')
+    await click('#partNext')
+    assert.notEqual(await p.innerText('#partInfo h3'),initial)
+    await click('#partPrev')
+    assert.equal(await p.innerText('#partInfo h3'),initial)
+  }
+  await click('#play')
+  for(let i=1;i<=4;i++){
+    await click('#views button:nth-child('+i+')')
+    await click('#yacht button:visible')
+    assert(await p.isVisible('#partInfo h3'))
+    assert(await p.isHidden('#partNames'))
+  }
+  await click('#play')
+  await click('#partNames button:nth-of-type(2)')
+  const selectedPart=await p.innerText('#partInfo h3')
+  await click('#home')
+  await p.waitForSelector('#resume')
+  await p.reload()
+  await click('#resume')
+  await p.waitForSelector('#partInfo h3')
+  assert.equal(await p.innerText('#partInfo h3'),selectedPart)
+  assert.equal(await p.getAttribute('#views button:nth-child(4)','aria-pressed'),'true')
+  await click('#home')
+  await click('a[href="#kryss"]')
+  await p.waitForSelector('#nextLeg')
+  for(let i=1;i<=8;i++){
+    assert.match(await p.innerText('#legInfo'),new RegExp('Steg '+i+' av 8'))
+    await click('#nextLeg')
+  }
+  await click('#next')
+  await p.waitForSelector('#knotList')
+  assert.equal(await p.locator('#knotList button').count(),7)
+  for(const button of await p.locator('#knotList button').all()){
+    await button.click()
+    for(let n=0;n<10&&!await p.isVisible('#kCheck');n++)await click('#kNext')
+    assert(await p.isVisible('#kCheck'))
+    await click('#kReset')
+  }
+  assert.deepEqual(errors,[])
+  await click('#knotList button:nth-child(5)')
+  await click('#kNext')
+  assert.match(p.url(),/#knopar\/palstek\/2$/)
+  await p.reload()
+  assert.match(await p.innerText('#kText'),/steg 2 av/i)
+  await click('#home')
+  await p.waitForSelector('#resume')
+  assert.equal(await p.getAttribute('#resume','href'),'#knopar/palstek/2')
+  const groups=await p.evaluate(()=>modules.map(m=>[m.id,m.cases.map(c=>c.key)]))
+  for(const [id,keys] of groups){
+    await go(id)
+    for(let i=0;i<keys.length;i++){
+      await click('#situations button:nth-child('+(i+1)+')')
+      assert(await p.isVisible('#caseReference'))
+      if(p.url().endsWith('/vindtradar')){
+        for(const [j,label] of ['Lovartstråden','Båda trådarna','Lätråden'].entries()){
+          await click('.labChoices button:nth-child('+(j+1)+')')
+          assert((await p.innerText('#threadNote')).includes(label))
+        }
+      }
+      if(p.url().endsWith('/lanternor')){
+        const setAngle=angle=>p.locator('#observerAngle').fill(String(angle))
+        const shown=()=>p.innerText('#lightReading b')
+        assert.equal(await shown(),'Vitt akterljus')
+        await setAngle(-112)
+        assert.match(await shown(),/Rött sidoljus/)
+        await setAngle(-113)
+        assert.equal(await shown(),'Vitt akterljus')
+        await setAngle(112)
+        assert.match(await shown(),/Grönt sidoljus/)
+        await setAngle(113)
+        assert.equal(await shown(),'Vitt akterljus')
+        await setAngle(0)
+        assert.match(await shown(),/Grönt.*Rött/)
+        await click('#lightLab .labChoices:first-child button:nth-child(2)')
+        assert.match(await shown(),/Vitt toppljus.*Grönt.*Rött/)
+        await setAngle(90)
+        assert.match(await shown(),/Vitt toppljus.*Grönt/)
+        await setAngle(180)
+        assert.equal(await shown(),'Vitt akterljus')
+        await click('#lightLab .labChoices:first-child button:last-child')
+        for(const angle of [-180,-90,0,90,180]){
+          await setAngle(angle)
+          assert.equal(await shown(),'Vitt ankarljus')
+        }
+        await click('#lightLab summary')
+        assert.equal(await p.evaluate(()=>document.body.scrollWidth),width)
+      }
+      if(p.url().endsWith('/moln')){
+        await click('#cloudLabels')
+        for(const [index,name] of ['Cumulus humilis','Cumulus congestus','Cumulonimbus'].entries()){
+          await click('#cloudLab button:nth-child('+(index+1)+')')
+          assert.match(await p.innerText('#cloudNote'),new RegExp(name))
+          assert.equal(await p.locator('#illustration svg text').count(),2)
+        }
+        await click('#cloudLabels')
+        assert.equal(await p.locator('#illustration svg text').count(),0)
+        await click('#cloudLab summary')
+        assert(await p.isVisible('#cloudLab ul'))
+        assert.equal(await p.evaluate(()=>document.body.scrollWidth),width)
+      }
+      if(p.url().endsWith('/restid')){
+        await p.locator('#passageSpeed').fill('4')
+        assert.match(await p.innerText('#duration'),/1 h 45 min/)
+        await click('.labChoices button:first-child')
+        assert.match(await p.innerText('#duration'),/0 h 45 min/)
+        await click('.labChoices button:nth-child(2)')
+        assert.match(await p.innerText('#duration'),/1 h 0 min/)
+        await p.press('#passageSpeed','Home')
+        assert.match(await p.innerText('#duration'),/Vid 0 knop/)
+      }
+      assert.match(await p.getAttribute('#caseReference','href'),/^https:/)
+      assert(await p.isHidden('#standOn'))
+      await click('#decisions button:nth-child('+(2-keys[i])+')')
+      assert(await p.isHidden('#advanceCase'))
+      assert.match(await p.innerText('#response'),/Försök igen/)
+      await click('#decisions button:nth-child('+(keys[i]+1)+')')
+      if(id==='sjovagsregler'&&i<2){
+        await click('#standOn summary')
+        assert.match(await p.innerText('#standOn'),/regel 17/)
+      }
+      assert(await p.isVisible('#advanceCase'))
+    }
+  }
+  await p.reload()
+  assert.equal(await p.evaluate(()=>solvedCases.size),25)
+  const stats=await p.evaluate(()=>{
+    const seen=new Set()
+    for(let i=0;i<100;i++){
+      const round=drawRound()
+      if(round.length!==20||new Set(round).size!==20||new Set(round.map(q=>q.topic)).size!==9||round.filter(q=>q.figure).length!==4)throw Error('Fel fördelning av frågor')
+      for(const q of round)seen.add(q)
+    }
+    for(const q of bank){
+      if(!q.why||q.answers.some(a=>!a)||new Set(q.answers).size!==q.answers.length)throw Error(q.q)
+      if(q.figure&&!q.figure().includes('<svg'))throw Error(q.path)
+      const [chapter,id]=q.path.split('/')
+      const module=modules.find(m=>m.id===chapter)
+      if(module&&!module.cases.some(c=>c.id===id))throw Error(q.path)
+      if(chapter==='delar'&&!tours.some((t,v)=>t[3].some(([,ids])=>ids.some(n=>partPath(v,n)==='#'+q.path))))throw Error(q.path)
+    }
+    return [seen.size,bank.length]
+  })
+  assert(stats[0]===stats[1]&&stats[1]>=100&&stats[1]<=150)
+  await click('#finish')
+  const keys=await p.evaluate(()=>questions.map(q=>q.key))
+  for(const key of keys){
+    await p.locator('#content button').nth(key).click()
+    await click('#content .done')
+  }
+  assert.match(await p.innerText('#content'),/20 av 20/)
+  assert.equal(await p.locator('.summaryRow').count(),9)
+  assert.equal(await p.locator('#content .reviewLink').count(),0)
+  await click('#content .simLink')
+  await p.waitForSelector('#simMap')
+  assert.match(await p.innerText('#simInfo'),/11,2 knop, 63,4°/)
+  await p.press('#boatSpeed','ArrowRight')
+  assert.match(await p.innerText('.comparison'),/5 till 6 knop/)
+  await click('#simReset')
+  assert.equal(await p.inputValue('#boatSpeed'),'5')
+  await p.locator('#bearing').fill('90')
+  assert.match(await p.innerText('#simInfo'),/11,2 knop, 63,4° från styrbord/)
+  await click('#examples button:last-child')
+  assert.match(await p.innerText('#simInfo'),/vindstilla/)
+  await p.press('#boatSpeed','ArrowRight')
+  assert.match(await p.innerText('#simInfo'),/1 knop, rakt förifrån/)
+  await click('#simReset')
+  assert.match(await p.innerText('#simInfo'),/vindstilla/)
+  assert(await p.isHidden('#feltArrow'))
+  await click('#examples button:first-child')
+  assert.match(await p.innerText('#simInfo'),/sammanfaller/)
+  await p.reload()
+  assert(await p.isVisible('#simHull'))
+  assert.equal(await p.evaluate(()=>document.body.scrollWidth),width)
+  await click('#test')
+  const ids=await p.evaluate(()=>questions.map(q=>bank.indexOf(q.source)))
+  assert.equal(new Set(ids).size,20)
+  const roundKeys=await p.evaluate(()=>questions.map(q=>q.key))
+  for(let i=0;i<20;i++){
+    await p.locator('#content button').nth(i<2?1-Number(roundKeys[i]===1):roundKeys[i]).click()
+    await click('#content .done')
+    if(!i){
+      await click('#close')
+      await click('#test')
+      assert.match(await p.innerText('#content small'),/Fråga 2 av 20/i)
+    }
+  }
+  assert.match(await p.innerText('#content'),/18 av 20 rätt/)
+  await click('#retryQuiz')
+  assert.deepEqual(await p.evaluate(()=>questions.map(q=>bank.indexOf(q.source)).sort()),ids.slice(0,2).sort())
+  for(const key of await p.evaluate(()=>questions.map(q=>q.key))){
+    await p.locator('#content button').nth(key).click()
+    await click('#content .done')
+  }
+  assert.match(await p.innerText('#content'),/2 av 2 rätt/)
+  await click('#originalQuiz')
+  assert.match(await p.innerText('#content'),/18 av 20 rätt/)
+  await click('#restartQuiz')
+  assert(!(await p.evaluate(()=>questions.map(q=>bank.indexOf(q.source)))).some(id=>ids.includes(id)))
+  // Exercise specific review routes independently of the random sample.
+  await p.evaluate(()=>{
+    startQuiz(bank.filter(q=>['delar/vant','knopar/atta','sjovagsregler/samma','navigation/moln'].includes(q.path)))
+    answersGiven=questions.map(q=>q.key===0?1:0)
+    quiz()
+  })
+  await click('.reviewLink[href="#delar/vant"]')
+  await p.waitForSelector('#partInfo svg')
+  assert.equal(await p.innerText('#test'),'Se resultat')
+  assert.match(await p.innerText('#partInfo h3'),/Vant/)
+  await click('#test')
+  await click('.reviewLink[href="#knopar/atta"]')
+  await p.waitForSelector('#kText')
+  assert.match(await p.innerText('#kText'),/åtta/i)
+  await click('#test')
+  await click('.reviewLink[href="#sjovagsregler/samma"]')
+  await p.waitForSelector('#caseName')
+  assert.match(await p.innerText('#caseName'),/Samma halsar/)
+  await click('#test')
+  await click('#content .reviewLink[href="#navigation/moln"]')
+  await p.waitForSelector('#cloudLab')
+  await click('#references summary')
+  assert(await p.locator('#references details a').first().isVisible())
+  assert.match(await p.innerText('#caseName'),/Läs molnen/)
+  await click('#test')
+  await click('#restartQuiz')
+  assert.match(await p.innerText('#content small'),/Fråga 1 av 20/i)
+  assert.deepEqual(errors,[])
+  console.log(width,'OK')
+  await p.close()
+}
+;(async()=>{
+  const browser=await chromium.launch({channel:'msedge'})
+  try{for(const width of [1366,375])await check(browser,width)}
+  finally{await browser.close()}
+})()

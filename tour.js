@@ -80,10 +80,10 @@ Barlast:'Tyngd som ger båten stabilitet. På den här ketchen ligger barlasten 
 'Stående rigg':'Stag och vant som håller masterna på plats. De är ofta av stålvajer. Fall och skot hör till den löpande riggen.',
 Akterlik:'Seglets bakre kant. Lattor hjälper akterliket att hålla formen.',
 Lattficka:'En smal ficka som är fastsydd i seglet och håller en segellatta på plats.',
-Mesanbom:'Bommen längs mesanens nederkant.',Dirk:'Lina som bär upp bommen när seglet är nere.',Kick:'Håller ner bommen och påverkar hur mycket seglets överdel vrider sig.',Rev:'En del av ett segel som kan tas in för att minska segelytan.',Revlina:'Lina som används när man minskar segelytan.',Genuarulle:'Anordning för att rulla in genuan runt förstaget.',Telltales:'Små trådar som visar hur luften strömmar vid seglet.',Reling:'Skrovets övre kant längs båtsidan.',Akterpulpit:'Fast räcke vid aktern.',Fördäck:'Däcket framför den främre masten.',Akterdäck:'Däcket längst akterut.',Rufftak:'Taket över ruffen.',Ankarkätting:'Kedja som förbinder ankaret med båten eller ankarlinan.',Rorkult:'Stång som används för att vrida rodret.',Skotråtta:'Beslag med fjädrande käftar som håller en lina.',Avlastare:'Låser en lina så att vinschen kan användas till annat.',Akterkabin:'Hytt i båtens bakre del.',Navigationsbord:'Arbetsplats för sjökort och färdplanering.',Stuvfack:'Förvaringsutrymme ombord.',Stickkoj:'Koj som delvis skjuter in under exempelvis sittbrunnen.',Toalett:'Båtens toalett är ofta ansluten till en septiktank.',Nedgångslucka:'Lucka över nedgången till ruffen.',Roderaxel:'Axeln som roderbladet vrids kring.',Bottenventil:'Ventil som öppnar eller stänger en genomföring under vattenlinjen.',Bordgenomföring:'Beslag för en ledning genom skrovet.',Batteribank:'Flera sammankopplade batterier som lagrar elenergi.',Landström:'El från en anslutning i land.',Septiktank:'Tank för toalettavfall.',Bränsletank:'Här lagras motorns bränsle.',Flytväst:'Ger extra flytkraft åt den som bär den.',Livflotte:'Uppblåsbar räddningsfarkost.',Säkerhetssele:'Sele med fästpunkt för säkerhetslina.',Livlina:'Förbinder en säkerhetssele med en fästpunkt ombord.',Nödraket:'Pyroteknisk nödsignal.',Lanternor:'Ljus som bland annat hjälper andra att se båtens riktning.',Radarreflektor:'Gör båten lättare att upptäcka med radar.','Första hjälpen':'Omedelbar hjälp vid skada eller akut sjukdom innan mer kvalificerad vård finns tillgänglig.',Förtöjningslina:'Lina som håller fast båten vid exempelvis en brygga.',Pålstek:'Knop som bildar en fast ögla.','Dubbelt halvslag':'Fästknop med två varv och en korsande part. Kan glida vid växlande belastning.',Åtta:'Stoppknop i änden av en lina.',Skotstek:'Knop för att skarva två linor.',Råbandsknop:'Bindknop för exempelvis ett paket. Ska inte användas för att skarva belastade linor.','Belägga på knap':'Lägga fast en lina runt en knap.'
+Mesanbom:'Bommen längs mesanens nederkant.',Dirk:'Lina som bär upp bommen när seglet är nere.',Kick:'Håller ner bommen och påverkar hur mycket seglets överdel vrider sig.',Rev:'En del av ett segel som kan tas in för att minska segelytan.',Revlina:'Lina som används när man minskar segelytan.',Genuarulle:'Anordning för att rulla in genuan runt förstaget.',Telltales:'Små trådar som visar hur luften strömmar vid seglet.',Reling:'Skrovets övre kant längs båtsidan.',Akterpulpit:'Fast räcke vid aktern.',Fördäck:'Däcket framför den främre masten.',Akterdäck:'Däcket längst akterut.',Rufftak:'Taket över ruffen.',Ankarkätting:'Kedja som förbinder ankaret med båten eller ankarlinan.',Rorkult:'Stång som används för att vrida rodret.',Skotråtta:'Beslag med fjädrande käftar som håller en lina.',Avlastare:'Låser en lina så att vinschen kan användas till annat.',Akterkabin:'Hytt i båtens bakre del.',Navigationsbord:'Arbetsplats för sjökort och färdplanering.',Stuvfack:'Förvaringsutrymme ombord.',Stickkoj:'Koj som delvis skjuter in under exempelvis sittbrunnen.',Toalett:'Båtens toalett är ofta ansluten till en septiktank.',Nedgångslucka:'Lucka över nedgången till ruffen.',Roderaxel:'Axeln som roderbladet vrids kring.',Bottenventil:'Ventil som öppnar eller stänger en genomföring under vattenlinjen.',Bordgenomföring:'Beslag för en ledning genom skrovet.',Batteribank:'Flera sammankopplade batterier som lagrar elenergi.',Landström:'El från en anslutning i land.',Septiktank:'Tank för toalettavfall.',Bränsletank:'Här lagras motorns bränsle.',Flytväst:'Ger extra flytkraft åt den som bär den.',Livflotte:'Uppblåsbar räddningsfarkost.',Säkerhetssele:'Sele med fästpunkt för säkerhetslina.',Livlina:'Förbinder en säkerhetssele med en fästpunkt ombord.',Nödraket:'Pyroteknisk nödsignal.',Lanternor:'Fartygsljus som bland annat visar hur ett fartyg är vänt och vad det gör. Jämför sidoljus, akterljus, toppljus och ankarljus.',Radarreflektor:'Gör båten lättare att upptäcka med radar.','Första hjälpen':'Omedelbar hjälp vid skada eller akut sjukdom innan mer kvalificerad vård finns tillgänglig.',Förtöjningslina:'Lina som håller fast båten vid exempelvis en brygga.',Pålstek:'Knop som bildar en fast ögla.','Dubbelt halvslag':'Fästknop med två varv och en korsande part. Kan glida vid växlande belastning.',Åtta:'Stoppknop i änden av en lina.',Skotstek:'Knop för att skarva två linor.',Råbandsknop:'Bindknop för exempelvis ett paket. Ska inte användas för att skarva belastade linor.','Belägga på knap':'Lägga fast en lina runt en knap.'
 }
 const tours=[]
-let view=0, game=null
+let view=0, repeating=false
 function initTour(){
   parts.push(['Windex',479,28,'Visaren i masttoppen visar varifrån den skenbara vinden kommer. När båten ändrar fart kan visaren vrida sig även om den verkliga vinden är oförändrad.'])
   parts.push(
@@ -114,7 +114,7 @@ function initTour(){
     const target=e.target.closest('[data-part]')
     if(!target)return
     selectPart(+target.dataset.part)
-    if(!game&&target.closest('#partNames')){
+    if(!repeating&&target.closest('#partNames')){
       const panel=$('yacht').parentElement
       const info=$('partInfo').getBoundingClientRect()
       if(info.top<0||info.bottom>innerHeight){
@@ -123,23 +123,40 @@ function initTour(){
       }
     }
   }
-  $('play').onclick=()=>game?startView(view):beginGame()
+  $('pinToggle').onclick=()=>{
+    const clean=$('yacht').classList.toggle('clean')
+    $('pinToggle').textContent=clean?'Visa siffror':'Dölj siffror'
+  }
+  function stepPart(direction){
+    const pins=Array.from(document.querySelectorAll('#yacht button[data-part]'))
+    const current=pins.findIndex(pin=>pin.classList.contains('chosen'))
+    const next=pins[(current+direction+pins.length)%pins.length]
+    selectPart(Number(next.dataset.part))
+  }
+  $('partPrev').onclick=()=>stepPart(-1)
+  $('partNext').onclick=()=>stepPart(1)
+  $('play').onclick=()=>{
+    repeating=!repeating
+    startView(view)
+  }
   startView(0)
 }
 
 function startView(i,id){
-  if(game){hasGenoa=game.genoa;hasMizzen=game.mizzen}
-  game=null
+  if(id!==undefined)repeating=false
   renderView(i)
-  selectPart(id??tours[i][4])
+  if(repeating)$('partInfo').innerHTML='<p>Välj en del i bilden för att visa namn och funktion.</p>'
+  else selectPart(id??tours[i][4])
 }
 function renderView(i){
   view=i
   const [name,desc,art,groups]=tours[i]
-  $('delar').classList.toggle('playing',!!game)
-  $('challenge').hidden=!game
-  $('play').textContent=game?'Avsluta spelet':'Hitta delen →'
-  $('rigControls').hidden=i!==0||!!game
+  $('delar').classList.toggle('playing',repeating)
+  $('challenge').hidden=!repeating
+  $('partTools').hidden=repeating
+  if(repeating&&$('yacht').classList.contains('clean'))$('pinToggle').click()
+  $('play').textContent=repeating?'Visa namnlistan':'Repetera utan namn'
+  $('rigControls').hidden=i!==0
   $('viewTitle').textContent=name
   $('viewText').innerHTML=desc
   Array.from($('views').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i))
@@ -151,22 +168,20 @@ function renderView(i){
     for(const id of ids){
       const [title,x,y]=parts[id]
       n++
-      $('yacht').insertAdjacentHTML('beforeend','<button data-part="'+id+'" aria-label="'+(game?'Punkt '+n:title)+'" style="left:'+x/6.4+'%;top:'+y/5+'%">'+n+'</button>')
+      $('yacht').insertAdjacentHTML('beforeend','<button data-part="'+id+'" aria-label="'+(repeating?'Punkt '+n:title)+'" style="left:'+x/6.4+'%;top:'+y/5+'%">'+n+'</button>')
       $('partNames').insertAdjacentHTML('beforeend','<button data-part="'+id+'"><span>'+n+'</span>'+title+'</button>')
     }
   }
   if(i===0)rig()
 }
+function partPath(viewIndex,id){
+  return '#delar/'+encodeURIComponent(parts[id][0].toLowerCase())+(viewIndex?'/'+viewIndex:'')
+}
 function selectPart(id){
-  if(game){
-    if(game.solved)return
-    if(id!==game.target){
-      game.missed=true
-      $('partInfo').innerHTML='<h3>Du valde '+parts[id][0]+'.</h3><p>Försök igen. '+parts[game.target][3]+'</p>'
-      return
-    }
-    game.solved=true
-    if(!game.missed)game.score++
+  if(!$('delar').hidden&&!repeating){
+    const path=partPath(view,id)
+    if(location.hash!==path)history.replaceState(null,'',path)
+    rememberChapter(path)
   }
   if(view===0){
     if(id===13||id===2)hasGenoa=id===13
@@ -179,42 +194,12 @@ function selectPart(id){
     if(el.matches('button'))el.setAttribute('aria-pressed',active)
   })
   const pin=document.querySelector('#yacht button[data-part="'+id+'"]')
-  $('partInfo').innerHTML='<h3>'+(game?'Rätt! ':pin.textContent+'. ')+parts[id][0]+'</h3><p>'+parts[id][3]+'</p>'
+  $('yacht').style.setProperty('--part-x',pin.style.left)
+  $('yacht').style.setProperty('--part-y',pin.style.top)
+  $('partInfo').innerHTML='<h3>'+(pin.textContent+'. ')+parts[id][0]+'</h3><p>'+parts[id][3]+'</p>'
   if(id===17||id===18){
     const diagram=$('rigFront').content.firstElementChild.cloneNode(true)
     diagram.querySelectorAll(id===17?'.shrouds':'.spreaders').forEach(el=>el.classList.add('highlight'))
     $('partInfo').append(diagram)
   }
-  if(game){
-    $('partInfo').insertAdjacentHTML('beforeend','<button id="advance">'+(game.step===7?'Visa resultat':'Nästa uppdrag →')+'</button>')
-    $('advance').onclick=()=>{game.step++;askPart()}
-  }
-}
-function beginGame(){
-  const tasks=[]
-  for(const [i,tour] of tours.entries()){
-    const omit=Math.random()<.5?2:13
-    const ids=tour[3].flatMap(g=>g[1]).filter(id=>id!==omit)
-    for(let n=0;n<2;n++)tasks.push([i,ids.splice(Math.floor(Math.random()*ids.length),1)[0]])
-  }
-  game={tasks,step:0,score:0,genoa:game?.genoa??hasGenoa,mizzen:game?.mizzen??hasMizzen}
-  askPart()
-  $('delar').scrollIntoView()
-}
-function askPart(){
-  if(game.step===game.tasks.length){
-    $('challenge').innerHTML='<img src="sanna.png" alt="Sanna"><div><small>Omgång klar</small><h3>Du hittade alla åtta delar!</h3><p>'+game.score+' av 8 på första försöket.</p><button id="again">Spela igen</button></div>'
-    $('again').onclick=beginGame
-    $('partInfo').innerHTML=''
-    return
-  }
-  const [i,id]=game.tasks[game.step]
-  game.target=id
-  game.solved=game.missed=false
-  hasMizzen=true
-  hasGenoa=id===13
-  renderView(i)
-  $('challenge').innerHTML='<img src="sanna.png" alt="Sanna"><div><small>'+tours[i][0]+' · '+(game.step+1)+' av 8</small><h3>Hitta i bilden · '+parts[id][0]+'</h3></div>'
-  $('partInfo').innerHTML='<p>Tryck på rätt del i bilden eller välj dess nummer.</p>'
-  $('challenge').scrollIntoView({block:'nearest'})
 }
